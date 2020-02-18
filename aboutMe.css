@@ -1,12 +1,22 @@
-/* hexadecimal: #000000-#FFFFFF */
 h1{
-    color: #4B0679;
+    color: rgba(0, 200, 100, 0.8);
+    /*border-color: purple;
+    border-width: 5px;
+    border-style: solid;*/
+
+    border: 10px dashed purple;
 }
-/* rgb: 0-255 */
+/*borders have:
+width
+color
+style*/
+
 h4{
-    color: rgb(0, 255, 0);
+    background: rgb(255, 100, 80);
 }
-/* rgba: 0-255 and 0-1 for transparency */ 
-li{
-    color: rgba(11,99,150, .4);
+
+body{
+    background: pink;
+/*    background: url("https://images-na.ssl-images-amazon.com/images/I/81X24r2jOOL._AC_SL1200_.jpg") no-repeat;
+    background-size: cover; */
 }
