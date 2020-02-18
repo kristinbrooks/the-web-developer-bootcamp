@@ -1,11 +1,12 @@
+/* hexadecimal: #000000-#FFFFFF */
 h1{
-    color: red;
+    color: #4B0679;
 }
-
-li{
-    color: green;
-}
-
+/* rgb: 0-255 */
 h4{
-    color: purple;
+    color: rgb(0, 255, 0);
+}
+/* rgba: 0-255 and 0-1 for transparency */ 
+li{
+    color: rgba(11,99,150, .4);
 }
