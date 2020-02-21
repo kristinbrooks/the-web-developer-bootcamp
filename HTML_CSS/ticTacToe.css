@@ -2,29 +2,17 @@ h1{
     text-align: center;
 }
 table{
-    empty-cells: show;
-    margin: 0 auto;
+    margin: auto;
 }
 td{
     width: 100px;
     height: 100px;
 }
-#r1c2{
+.vertical{
+    border-left: 2px solid darkgrey;
     border-right: 2px solid darkgrey;
-    border-left: 2px  solid darkgrey;
 }
-#r2c1{
+.horizontal{
     border-top: 2px solid darkgrey;
     border-bottom: 2px solid darkgrey;
-}
-#r2c2{
-    border: 2px solid darkgrey;
-}
-#r2c3{
-    border-top: 2px solid darkgrey;
-    border-bottom: 2px  solid darkgrey;
-}
-#r3c2{
-    border-right: 2px solid darkgrey;
-    border-left: 2px  solid darkgrey;
 }
