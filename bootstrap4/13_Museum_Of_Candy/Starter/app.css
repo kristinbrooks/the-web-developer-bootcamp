@@ -21,3 +21,25 @@ body {
   font-size: 1.5rem;
 }
 
+#headingGroup span {
+  color: #EA1C2C;
+}
+
+#headingGroup h1 {
+  font-weight: 100;
+  font-size: 4rem;
+}
+
+@media (max-width: 1400px) {
+  #headingGroup h1 {
+    font-weight: 100;
+    font-size: 3.5rem;
+  }
+}
+
+@media (max-width: 1225px) {
+  #headingGroup h1 {
+    font-weight: 100;
+    font-size: 3rem;
+  }
+}
