@@ -39,11 +39,11 @@ body {
     font-size: 1.5rem;
 }
 
-#headingGroup span {
+#headingText span {
     color: #EA1C2C;
 }
 
-#headingGroup h1 {
+#headingText h1 {
     font-weight: 100;
     font-size: 4rem;
 }
@@ -54,7 +54,7 @@ body {
 }
 
 @media (max-width: 1200px) {
-    #headingGroup h1 {
+    #headingText h1 {
         font-weight: 100;
         font-size: 3rem;
     }
