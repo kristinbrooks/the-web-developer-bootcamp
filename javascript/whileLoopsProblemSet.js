@@ -30,7 +30,7 @@ while(count3 <= 333){
 console.log("PRINT ALL NUMBERS DIVISIBLE BY 5 AND 3, BETWEEN 5 AND 50");
 let count4 = 5;
 while(count4 <= 50){
-  if(count4 % 5 === 0 && count4 % 3 === 0){
+  if((count4 % 5 === 0) && (count4 % 3 === 0)){
     console.log(count4);
   }
   count4++;
