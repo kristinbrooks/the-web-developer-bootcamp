@@ -30,7 +30,7 @@ while(count2 <= 40){
 console.log("PRINT ALL ODD NUMBERS BETWEEN 300 AND 333");
 let count3 = 301;
 while(count3 <= 333){
-  console.log(count3)
+  console.log(count3);
   count3+=2;
 }
 // I wrote it this way (as did Colt in solutions video), but the other seems more efficient
