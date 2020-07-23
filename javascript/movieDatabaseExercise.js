@@ -36,17 +36,30 @@ let movieDb = [
   }
 ]
 
-function haveSeenMovie(movie){
-  let seen;
-  if(movie.watched){
-    return 'seen';
-  }
-  return 'not seen';
-}
+// Things commented out aren't wrong. My solution worked. I just wanted a record or what Colt
+// did for his solution. I actually like mine better because it is much easier to see what the
+// output is going to look like.
+
+// function haveSeenMovie(movie){
+//   let seen;
+//   if(movie.watched){
+//     return 'seen';
+//   }
+//   return 'not seen';
+// }
 
 function printMovieDb(movieDb){
   movieDb.forEach(function(movie){
-    console.log('You have ' + haveSeenMovie(movie) + ' "' + movie.title + '" - ' + movie.rating + ' stars' )
+    let result = 'You have ';
+    if(movie.watched){
+      result += "watched ";
+    } else{
+      result += "not seen ";
+    }
+    result += '"' + movie.title + '" - ';
+    result += movie.rating + ' stars'
+    // console.log('You have ' + haveSeenMovie(movie) + ' "' + movie.title + '" - ' + movie.rating + ' stars')
+    console.log(result);
   });
 }
 
