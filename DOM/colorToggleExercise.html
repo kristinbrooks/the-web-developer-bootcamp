@@ -3,10 +3,17 @@
 <head>
   <meta charset="UTF-8">
   <title>Color Toggle Exercise</title>
-  <script type="text/javascript" src="toggleColorExercise.js"></script>
+<!--  part of my non-working solution-->
+<!--  <style>-->
+<!--    .changeBackgroundColor{-->
+<!--      background-color: "purple";-->     <!-- the `-color` is unnecessary nut doesn't -->
+<!--    }-->                                 <!-- affect the function --- the quotes around -->
+<!--  </style>-->                            <!-- `purple` are what broke it -->
+
+<!--  Colt's solution-->
   <style>
-    .changeBackgroundColor{
-      background-color: "purple";
+    .purple{
+      background: purple;
     }
   </style>
 </head>
@@ -14,5 +21,8 @@
 
 <button>CLICK ME</button>
 
+<!-- putting the script tag at the bottom of the body instead of in the head makes the button load
+before the alert -->
+<script type="text/javascript" src="toggleColorExercise.js"></script>
 </body>
 </html>
