@@ -56,4 +56,4 @@ function resetGame() {
   p2Display.classList.remove('winner');
 
   gameOver = false;
-};
+}
