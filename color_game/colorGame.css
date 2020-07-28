@@ -1,5 +1,7 @@
 body {
     background-color: #232323;
+    margin: 0;
+    font-family: 'Montserrat', 'Avenir';
 }
 
 .square {
@@ -17,8 +19,43 @@ body {
 
 h1 {
     color: white;
+    line-height: 1.1;
+    font-weight: normal;
+    text-align: center;
+    text-transform: uppercase;
+    background: steelblue;
+    margin: 0;
+    padding: 20px 0;
 }
 
-span {
+#colorDisplay {
+    font-size: 200%;
+}
+
+#message {
+    display: inline-block;
+    width: 10%;
+}
+
+#stripe {
+    background-color: white;
+    height: 30px;
+    text-align: center;
+    color: black;
+}
+
+.selected {
+    background: steelblue;
     color: white;
+}
+
+button {
+    border: none;
+    background: none;
+    text-transform: uppercase;
+    height: 100%;
+    font-weight: 700;
+    font-size: inherit;
+    color: steelblue;
+    letter-spacing: 1px;
 }
