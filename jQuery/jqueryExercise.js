@@ -16,10 +16,11 @@ $('.highlight').css('width', '200px');
 $('#third').css('border', 'orange solid 4px');    // picked solid & 4px b/c weren't specified
 
 // Bonus: select the first div only and change its font color to pink
-    // $('div')[0].css('font-color', 'pink');          // DOESN'T WORK (my attempt)
-    // $('div').first().css('font-color', 'pink');     // DOESN'T WORK (my attempt)
-    // $('div').get(0).css('font-color', 'pink');      // DOESN'T WORK (my attempt)
+    // my attempts
+    // $('div')[0].css('color', 'pink');          // DOESN'T WORK
+    // $('div').first().css('color', 'pink');     // worked when changed 'font-color' to 'color'
+    // $('div').get(0).css('color', 'pink');      // DOESN'T WORK
 $('div:first-of-type').css('color', 'pink');
 // or
-$('div:first').css('color', 'pink');  // actually slower than 'first-of-type' because it is a
+$('div').first().css('color', 'pink');  // actually slower than 'first-of-type' because it is a
                                                   // jQuery shortcut rather than an option built into css
