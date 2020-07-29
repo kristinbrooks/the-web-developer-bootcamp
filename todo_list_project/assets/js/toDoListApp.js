@@ -1,5 +1,5 @@
 // check off specific ToDos when clicked
-$('ul').on('click', 'li',function () {
+$('ul').on('click', 'li',function () {  // use on so future lis will get listeners
   $(this).toggleClass('completed');
 });
 
