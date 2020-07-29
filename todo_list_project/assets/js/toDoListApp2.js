@@ -34,3 +34,6 @@ function trash() {
   let entryHeight = $('.entry').first().css('height');
   $('.trash').first().css('line-height', entryHeight);
 }
+
+// todo: make all trashcans centered properly; make text-wrap shorter so text doesn't move out
+//  of box when trash button slides out
