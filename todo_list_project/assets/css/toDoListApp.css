@@ -80,6 +80,10 @@ label input:focus {
     float: right;
 }
 
+.fa-minus {
+    float: right;
+}
+
 .completed {
     color: grey;
     text-decoration: line-through;

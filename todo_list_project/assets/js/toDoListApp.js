@@ -22,3 +22,9 @@ $('label input').keypress(function(event) {
     $('ul').append('<li><span><i class="fa fa-trash-alt"></i></span> ' + todoText + '</li>');
   }
 });
+
+$('#plus-minus-icons').click(function() {
+  $('label input').fadeToggle();
+  $('h1 span i').toggleClass('fa-minus');
+  $('h1 span i').toggleClass('fa-plus');
+});
