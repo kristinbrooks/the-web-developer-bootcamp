@@ -1,3 +1,6 @@
+/*this version takes code from https://codepen.io/ppalyga/pen/PWBKQd to make the app work with*/
+/*entries that are longer than 40 characters*/
+
 body {
     font-family: Roboto;
     background: #c94b4b;  /* fallback for old browsers */
@@ -7,7 +10,6 @@ body {
 
 h1 {
     background: rgb(194, 12, 94);
-    /*background: #2980b9;*/
     color: white;
     margin: 0;
     padding: 10px 20px;
@@ -68,11 +70,9 @@ label input:focus {
     background: #d11531;
     min-width: 0;
     width: 0;
-    height: 40px;
     text-align: center;
     color: white;
     margin-right: 20px;
-    display: inline-block;
     opacity: 0;
 }
 
