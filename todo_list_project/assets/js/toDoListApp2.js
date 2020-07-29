@@ -36,4 +36,5 @@ function trash() {
 }
 
 // todo: make all trashcans centered properly; make text-wrap shorter so text doesn't move out
-//  of box when trash button slides out
+//  of box when trash button slides out; make plus and minus icons toggle with fading the input
+//  in and out
