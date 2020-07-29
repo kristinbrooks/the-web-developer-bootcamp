@@ -20,7 +20,7 @@ h1 {
     float: right;
 }
 
-span {
+li span {
     background: #d11531;
     width: 0;
     height: 40px;
