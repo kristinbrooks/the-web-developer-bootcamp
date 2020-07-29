@@ -19,6 +19,6 @@ $('label input').keypress(function(event) {
     // clear user entered text
     $(this).val('');              // setter
     // create a new li and add to ul
-    $('ul').append('<li><span>X</span> ' + todoText + '</li>');
+    $('ul').append('<li><span><i class="fa fa-trash-alt"></i></span> ' + todoText + '</li>');
   }
 });
