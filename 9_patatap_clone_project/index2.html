@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Patatap Clone</title>
+  <link rel="stylesheet" href="assets/css/circles.css">
+
+  <script type="text/javascript" src="lib/paperjs-v0.12.11/dist/paper-full.js"></script>
+
+  <script type="text/paperscript" canvas="myCanvas">
+    function onKeyDown(event) {
+      // Changes the view sizes to match the window size
+      var maxPoint = new Point(view.size.width, view.size.height);
+      var randomPoint = Point.random();
+      var point = maxPoint * randomPoint;
+      console.log(maxPoint);
+      // When a key is pressed, a colored circle is created
+      new Path.Circle(new Point(point), 30).fillColor = 'orange';
+    }
+
+    var animatedCircle = new Path.Circle(new Point(300, 300), 100);
+    animatedCircle.fillColor = 'red';
+
+    // ????? why does this function work when it hasn't been called ?????
+    function onFrame(event) {
+      // Each frame, change the fill color of the path slightly by adding 1 to its hue
+      animatedCircle.fillColor.hue += 1;
+
+      // Every time we hit a key, the circle shrinks
+      animatedCircle.scale(0.9);
+    }
+
+  </script>
+</head>
+<body>
+
+<canvas id="myCanvas" resize></canvas>
+
+</body>
+</html>
