@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Circles</title>
+  <link rel="stylesheet" href="assets/css/circles.css">
+
+  <script type="text/javascript" src="lib/paperjs-v0.12.11/dist/paper-full.js"></script>
+
+  <script type="text/paperscript" canvas="myCanvas">
+    for(var i = 0; i <= 1700; i+=105){
+      for(var j = 0; j <= 1000; j+=101){
+        var myCircle = new Path.Circle(new Point(i, j), 20);
+        myCircle.fillColor = 'purple';
+      }
+    }
+    // for(var k = 0; k < 10; k++){
+    //   var xCoordinate = getRandomInt(1700);
+    //   var yCoordinate = getRandomInt(1000);
+    //   var rad1us = getRandomInt(300);
+    //   var randomCircles = new Path.Circle(new Point(xCoordinate, yCoordinate), rad1us);
+    //   randomCircles.fillColor = getRandomColor();
+    // }
+    // function getRandomInt(max) {
+    //   return Math.floor(Math.random() * (max + 1));
+    // }
+    // function getRandomColor() {
+    //   var colors = ['pink', 'red', 'orange', 'yellow', 'green', 'teal', 'blue']
+    //   let index = Math.floor(Math.random() * 7);
+    //   return colors[index];
+    // }
+  </script>
+</head>
+
+<body>
+
+<canvas id="myCanvas" resize></canvas>
+
+</body>
+</html>
