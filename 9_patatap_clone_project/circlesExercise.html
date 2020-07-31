@@ -13,14 +13,19 @@
         new Path.Circle(new Point(i, j), 20).fillColor = 'purple';
       }
     }
-
+    var colors = ['#fa02dd', '#fa0702', '#fa9702', '#fae502', '#02fa48', '#02fad9', '#020efa']
     for(var k = 0; k < 7; k++){
-      var colors = ['#fa02dd', '#fa0702', '#fa9702', '#fae502', '#02fa48', '#02fad9', '#020efa']
-      new Path.Circle(new Point(getRandomInt(1700), getRandomInt(1000)), getRandomInt(200)).fillColor = colors[k];
+      new Path.Circle(generateNewPoint(), getRandomInt(200)).fillColor = colors[k];
     }
 
     function getRandomInt(max) {
       return Math.floor(Math.random() * (max + 1));
+    }
+
+    function generateNewPoint(){
+      var maxPoint = new Point(view.size.width, view.size.height);
+      var randomPoint = Point.random();
+      return maxPoint * randomPoint;
     }
 
   </script>
