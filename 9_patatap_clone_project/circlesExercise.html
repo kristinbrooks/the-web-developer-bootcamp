@@ -10,22 +10,21 @@
   <script type="text/paperscript" canvas="myCanvas">
     for(var i = 0; i <= 1700; i+=105){
       for(var j = 0; j <= 1000; j+=101){
-        var myCircle = new Path.Circle(new Point(i, j), 20);
-        myCircle.fillColor = 'purple';
+        new Path.Circle(new Point(i, j), 20).fillColor = 'purple';
       }
     }
-    // for(var k = 0; k < 10; k++){
-    //   var xCoordinate = getRandomInt(1700);
-    //   var yCoordinate = getRandomInt(1000);
-    //   var rad1us = getRandomInt(300);
-    //   var randomCircles = new Path.Circle(new Point(xCoordinate, yCoordinate), rad1us);
-    //   randomCircles.fillColor = getRandomColor();
-    // }
-    // function getRandomInt(max) {
-    //   return Math.floor(Math.random() * (max + 1));
-    // }
+
+    for(var k = 0; k < 7; k++){
+      var colors = ['#e902fa', '#fa0702', '#fa9702', '#fae502', '#02fa48', '#02fad9', '#020efa']
+      new Path.Circle(new Point(getRandomInt(1700), getRandomInt(1000)), getRandomInt(200)).fillColor = colors[k];
+    }
+
+    function getRandomInt(max) {
+      return Math.floor(Math.random() * (max + 1));
+    }
+
     // function getRandomColor() {
-    //   var colors = ['pink', 'red', 'orange', 'yellow', 'green', 'teal', 'blue']
+    //   var colors = ['#e902fa', '#fa0702', '#fa9702', '#fae502', '#02fa48', '#02fad9', '#020efa']
     //   let index = Math.floor(Math.random() * 7);
     //   return colors[index];
     // }
