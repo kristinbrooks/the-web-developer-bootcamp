@@ -2,12 +2,14 @@
 // entries that are longer than 40 characters
 
 
-$('#container').on('click', '.text', function () {
+let container = $('#container');
+
+container.on('click', '.text', function () {
   $(this).toggleClass('completed');
 });
 
 
-$('#container').on('click', '.trash', function (event) {
+container.on('click', '.trash', function (event) {
   $(this).parent().fadeOut(500, function () {
     $(this).remove();
   });
@@ -30,11 +32,12 @@ $('label input').keypress(function (event) {
   }
 });
 
+$('#plus-minus-icons').click(function() {
+  $('label input').fadeToggle();
+  $('h1 span i').toggleClass('fa-plus fa-minus');
+});
+
 function trash() {
   let entryHeight = $('.entry').first().css('height');
-  $('.trash').first().css('line-height', entryHeight);
+  $('.trash').css('line-height', entryHeight);
 }
-
-// todo: make all trashcans centered properly; make text-wrap shorter so text doesn't move out
-//  of box when trash button slides out; make plus and minus icons toggle with fading the input
-//  in and out
