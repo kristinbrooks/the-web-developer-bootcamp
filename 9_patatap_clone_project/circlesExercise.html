@@ -15,7 +15,7 @@
     }
 
     for(var k = 0; k < 7; k++){
-      var colors = ['#e902fa', '#fa0702', '#fa9702', '#fae502', '#02fa48', '#02fad9', '#020efa']
+      var colors = ['#fa02dd', '#fa0702', '#fa9702', '#fae502', '#02fa48', '#02fad9', '#020efa']
       new Path.Circle(new Point(getRandomInt(1700), getRandomInt(1000)), getRandomInt(200)).fillColor = colors[k];
     }
 
@@ -23,11 +23,6 @@
       return Math.floor(Math.random() * (max + 1));
     }
 
-    // function getRandomColor() {
-    //   var colors = ['#e902fa', '#fa0702', '#fa9702', '#fae502', '#02fa48', '#02fad9', '#020efa']
-    //   let index = Math.floor(Math.random() * 7);
-    //   return colors[index];
-    // }
   </script>
 </head>
 
