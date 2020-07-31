@@ -7,7 +7,16 @@
 
   <script type="text/javascript" src="lib/paperjs-v0.12.11/dist/paper-full.js"></script>
 
+  <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/howler/2.2.0/howler.js"></script>
+
   <script type="text/paperscript" canvas="myCanvas">
+    var sound1 = new Howl({
+      src: ['assets/sounds/bubbles.mp3']
+    });
+    var sound2 = new Howl({
+      src: ['assets/sounds/clay.mp3']
+    });
+
     var circles = [];
 
     function onKeyDown(event) {
@@ -19,7 +28,16 @@
       var point = maxPoint * randomPoint;
       // When a key is pressed, a new colored circle is created and pushed to the circles array
       var newCircle = new Path.Circle(point, 500);
-      newCircle.fillColor = 'orange';
+
+      if(event.key === 'a') {
+        sound1.play();
+        newCircle.fillColor = 'purple';
+      } else if(event.key === 's') {
+        sound2.play();
+        newCircle.fillColor = '#16a085';
+      } else {
+        newCircle.fillColor = 'orange';
+      }
       circles.push(newCircle);
     }
 
@@ -31,6 +49,7 @@
         circles[i].scale(0.9);
       }
     }
+
 
   </script>
 </head>
