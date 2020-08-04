@@ -191,7 +191,9 @@
       }
     }
 
-    // todo: why does this function work when it hasn't been called ?????
+    // To create animations in Paper.js the onFrame handler is used. When this function is defined,
+    // it is called up to 60 times a second by by Paper.js. The view is redrawn automatically after
+    // the onFrame function has been executed.
     function onFrame(event) {
       for(var i = 0; i < circles.length; i++) {
         // Each frame, change the fill color of the path slightly by adding 1 to its hue
@@ -202,7 +204,6 @@
         if(circles[i].area < 1) {
           circles[i].remove();  // removes the circle from the canvas
           circles.splice(i, 1); // removes the circle from the array
-          console.log(circles); // todo: ???? doesn't print the array ????
         }
       }
     }
