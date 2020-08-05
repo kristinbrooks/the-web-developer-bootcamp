@@ -21,7 +21,8 @@ app.get('/bye', function(req, res) {
 // '/dog' => 'MEOW!'
 app.get('/dog', function(req, res) {
   res.send('MEOW!');
-});
+  console.log('Someone made a request to /dog');  // This will show up in the Node console
+});                                               // Can trigger from browser, Postman, etc.
 
 // Tell Express to listen for requests (start server)
 app.listen(3000, function(){    // app.listen(port, hostname, backlog, callback)
