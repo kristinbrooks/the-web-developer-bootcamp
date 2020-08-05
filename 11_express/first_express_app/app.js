@@ -1,5 +1,4 @@
-// This is a very basic app to introduce writing routes. It will have three different get requests
-// that will each result in a different response.
+// This is a very basic app to introduce writing routes.
 
 let express = require('express');
 let app = express();
@@ -24,7 +23,29 @@ app.get('/dog', function(req, res) {
   console.log('Someone made a request to /dog');  // This will show up in the Node console
 });                                               // Can trigger from browser, Postman, etc.
 
-// Tell Express to listen for requests (start server)
+// example of using route parameters to match reddit urls
+app.get('/r/:subredditName', function(req, res) {
+  console.log(req.params);
+  res.send('WELCOME TO A SUBREDDIT!');
+});
+
+app.get('/r/:subredditName/comments/:id/:title/', function(req, res) {
+  let subreddit = req.params.subredditName;
+  let title = req.params.title;
+  res.send('WELCOME TO THE COMMENTS PAGE FOR THE POST "' + title.toUpperCase() + '"' + ' IN THE ' +
+    subreddit.toUpperCase() + ' SUBBREDDIT!');
+});
+
+
+// provides a response when for when someone attempts a get on a non-existent route
+// must go last so it doesn't catch all the get requests
+app.get('*', function(req, res) {
+  res.send('YOU ARE A STAR!!!');
+});
+
+
+// START SERVER
+// tell Express to listen for requests
 app.listen(3000, function(){    // app.listen(port, hostname, backlog, callback)
   console.log('Server has started on port 3000!!!');
 });
