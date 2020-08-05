@@ -15,6 +15,15 @@ app.get('/fallinlovewith/:thing', function (req, res) {
   res.render('love.ejs', {thingVar: thing});  // sends thing to thingVar in the template love.ejs
 });
 
+app.get('/posts', function(req, res) {
+  let posts = [
+    {title: 'Post1', author: 'Suzie'},
+    {title: 'My adorable pet bunny', author: 'Charlie'},
+    {title: 'Can you believe this pomsky?', author: 'Colt'},
+  ]
+  res.render('posts.ejs', {posts: posts});
+});
+
 
 app.listen(3000, function() {
   console.log('Server is listening!!!')
