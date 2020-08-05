@@ -1,0 +1,14 @@
+{
+  "name": "express_exercise",
+  "version": "1.0.0",
+  "description": "first Express app written by myself",
+  "main": "app.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "author": "Kristin Brooks",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^4.17.1"
+  }
+}
