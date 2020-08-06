@@ -3,13 +3,18 @@
 let express = require('express');
 let app = express();
 const axios = require('axios');
-
 app.set('view engine', 'ejs');
+
+app.get('/', function (req, res) {
+  res.render('search');
+});
 
 app.get('/results', async (req, res, next) => {
   try {
-    const response = await axios.get('http://www.omdbapi.com/?s=california&apikey=thewdb&');
-    res.send(response.data.Search[0].Title);
+    let query = req.query.search;
+    let url = 'http://www.omdbapi.com/?s=' + query + '&apikey=thewdb&';
+    const response = await axios.get(url);
+    res.render('results', {data: response.data});
   } catch (err) {
     console.log(err);
   }
