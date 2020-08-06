@@ -6,13 +6,19 @@ let app = express();
 // let app = require('express')();
 // this is less common though, usually it's done the way we're doing it
 
+// tells Express to serve up the public directory because it is not done automatically like it
+// is with the views directory
+app.use(express.static('public'));
+// tells Express all the views files are ejs so we don't have to type `.ejs` after each one
+app.set('view engine', 'ejs');
+
 app.get('/', function(req, res) {
-  res.render('home.ejs');   // sends the exact same page every time
+  res.render('home');   // sends the exact same page every time
 });
 
 app.get('/fallinlovewith/:thing', function (req, res) {
   let thing = req.params.thing;
-  res.render('love.ejs', {thingVar: thing});  // sends thing to thingVar in the template love.ejs
+  res.render('love', {thingVar: thing});  // sends thing to thingVar in the template love.ejs
 });
 
 app.get('/posts', function(req, res) {
@@ -21,7 +27,7 @@ app.get('/posts', function(req, res) {
     {title: 'My adorable pet bunny', author: 'Charlie'},
     {title: 'Can you believe this pomsky?', author: 'Colt'},
   ]
-  res.render('posts.ejs', {posts: posts});
+  res.render('posts', {posts: posts});
 });
 
 
