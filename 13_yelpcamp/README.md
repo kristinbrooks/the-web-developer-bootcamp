@@ -6,13 +6,3 @@
 Each Campground has:
 * name
 * image
-
-format:
-```javascript
-[
-  {name: 'Salmon Creek', image: 'https://www.image.com'},
-  {name: 'Salmon Creek', image: 'https://www.image.com'},
-  {name: 'Salmon Creek', image: 'https://www.image.com'},
-  {name: 'Salmon Creek', image: 'https://www.image.com'},
-]
-```
