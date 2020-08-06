@@ -18,7 +18,7 @@ app.get('/', function(req, res) {
 
 app.get('/fallinlovewith/:thing', function (req, res) {
   let thing = req.params.thing;
-  res.render('love', {thingVar: thing});  // sends thing to thingVar in the template love.ejs
+  res.render('love2', {thingVar: thing});  // sends thing to thingVar in the template love.ejs
 });
 
 app.get('/posts', function(req, res) {
