@@ -1,0 +1,14 @@
+{
+  "name": "first_request",
+  "version": "1.0.0",
+  "description": "making fist API request",
+  "main": "app.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "author": "Kristin Brooks",
+  "license": "ISC",
+  "dependencies": {
+    "axios": "^0.19.2"
+  }
+}
