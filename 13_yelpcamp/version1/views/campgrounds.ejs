@@ -25,7 +25,8 @@
     sizes and use that, so the grip displays properly and doesn't leave gaps-->
     <div class="row" style="display: flex; flex-wrap: wrap">
         <% campgrounds.forEach(function (campground) { %>
-            <div class="col-md-3 col-sm-6"> <!--xs automatically uses 12, so didn't have to specify-->
+            <!--xs automatically uses 12, so don't have to specify-->
+            <div class="col-md-3 col-sm-6">
                 <div class="thumbnail">
                     <img src="<%= campground.image; %>">
                     <div class="caption text-center">

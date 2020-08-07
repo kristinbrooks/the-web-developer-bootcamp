@@ -25,3 +25,8 @@ Each Campground has:
 
 * add a better header/title
 * make campgrounds display in a grid
+
+## Lecture 300: Style the Navbar and Form
+
+* add a navbar to all templates
+* style the new campgound form
