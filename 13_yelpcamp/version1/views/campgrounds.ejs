@@ -2,7 +2,9 @@
 
 <h1>This is the campgrounds page</h1>
 
-<ul>
+<a href="/campgrounds/new">Add New Campground</a>   <!--link to new campground form-->
+
+<ul>    <!--display the list of all the campgrouds-->
     <% campgrounds.forEach(function (campground) { %>
         <div>
             <h4><%= campground.name %></h4>

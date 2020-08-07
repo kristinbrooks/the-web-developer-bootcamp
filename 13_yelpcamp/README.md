@@ -1,6 +1,6 @@
 # YelpCamp
 
-## Lecture 294
+## Lecture 294: Initial Setup
 
 * add Landing Page
 * add Campgrounds Page that lists all campgrounds
@@ -9,7 +9,19 @@ Each Campground has:
 * name
 * image
 
-## Lecture 296
+## Lecture 296: Layout and Basic Styling
 
 * create our header and footer partials
 * add in Bootstrap
+
+## Lecture 297: Creating New Campgrounds
+
+* setup new campground POST route
+* add in body-parser
+* setup route to show form
+* add basic unstyled form
+
+## Lecture 299: Style the Campgrounds Page
+
+* add a better header/title
+* make campgrounds display in a grid
