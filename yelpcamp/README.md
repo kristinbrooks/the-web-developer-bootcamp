@@ -30,3 +30,9 @@ Each Campground has:
 
 * add a navbar to all templates
 * style the new campgound form
+
+## Lecture 308: Adding Mongoose
+
+* install and configure mongoose
+* setup campground model
+* use campground model inside our routes

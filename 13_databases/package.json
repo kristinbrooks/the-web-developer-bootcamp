@@ -1,0 +1,15 @@
+{
+  "name": "13_databases",
+  "version": "1.0.0",
+  "description": "learning about MongoDB",
+  "main": "cats.js",
+  "dependencies": {
+    "mongoose": "^5.9.28"
+  },
+  "devDependencies": {},
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "author": "Kristin Brooks",
+  "license": "ISC"
+}
