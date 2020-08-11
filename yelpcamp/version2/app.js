@@ -30,17 +30,17 @@ let campgroundSchema = new mongoose.Schema({
 
 let Campground = mongoose.model('campground', campgroundSchema);
 
-Campground.create({
-    name: 'Arcadia Campground',
-    image: 'https://www.fs.usda.gov/Internet/FSE_MEDIA/fseprd746265.jpg',
-  }, (err, campground) => {
-    if(err) {
-      console.log(err);
-    } else{
-      console.log('NEWLY CREATED CAMPGROUND:');
-      console.log(campground);
-  }
-  });
+// Campground.create({
+//     name: 'Arcadia Campground',
+//     image: 'https://www.fs.usda.gov/Internet/FSE_MEDIA/fseprd746265.jpg',
+//   }, (err, campground) => {
+//     if(err) {
+//       console.log(err);
+//     } else{
+//       console.log('NEWLY CREATED CAMPGROUND:');
+//       console.log(campground);
+//   }
+//   });
 
 
 // -------------------
@@ -78,8 +78,14 @@ app.post('/campgrounds', (req, res) => {
   let name = req.body.name;
   let image = req.body.image;
   let newCampground = {name: name, image: image};
-  campgrounds.push(newCampground);
-  res.redirect('/campgrounds');
+  // Create a new campground and save to DB
+  Campground.create(newCampground, (err, newlyCreated) => {
+    if(err) {
+      console.log(err);
+    } else {
+      res.redirect('/campgrounds');
+    }
+  });
 });
 
 app.listen(3000, function () {
