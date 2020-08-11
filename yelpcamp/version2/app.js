@@ -19,6 +19,7 @@ mongoose.connect('mongodb://localhost:27017/yelp_camp', {
 app.set('view engine', 'ejs');
 app.use(bodyParser.urlencoded({extended: true}));
 
+
 // -------------------
 //    SCHEMA SETUP
 // -------------------
@@ -41,53 +42,6 @@ Campground.create({
   }
   });
 
-let campgrounds = [
-  {
-    name: 'Dead Horse Ranch State Park',
-    image: 'https://www.outdoorproject.com/sites/default/files/styles/hero_image_desktop/public/features/_dsc7088.jpg?itok=1HJLQ1qm',
-  },
-  {
-    name: 'Colossal Cave Mountain Park',
-    image: 'https://colossalcave.com/wp-content/uploads/2016/09/CCMP-Camping500x333.jpg',
-  },
-  {
-    name: 'Arcadia Campground',
-    image: 'https://www.fs.usda.gov/Internet/FSE_MEDIA/fseprd746265.jpg',
-  },
-  {
-    name: 'Dead Horse Ranch State Park',
-    image: 'https://www.outdoorproject.com/sites/default/files/styles/hero_image_desktop/public/features/_dsc7088.jpg?itok=1HJLQ1qm',
-  },
-  {
-    name: 'Colossal Cave Mountain Park',
-    image: 'https://colossalcave.com/wp-content/uploads/2016/09/CCMP-Camping500x333.jpg',
-  },
-  {
-    name: 'Arcadia Campground',
-    image: 'https://www.fs.usda.gov/Internet/FSE_MEDIA/fseprd746265.jpg',
-  },
-  {
-    name: 'Dead Horse Ranch State Park',
-    image: 'https://www.outdoorproject.com/sites/default/files/styles/hero_image_desktop/public/features/_dsc7088.jpg?itok=1HJLQ1qm',
-  },
-  {
-    name: 'Colossal Cave Mountain Park',
-    image: 'https://colossalcave.com/wp-content/uploads/2016/09/CCMP-Camping500x333.jpg',
-  },
-  {
-    name: 'Arcadia Campground',
-    image: 'https://www.fs.usda.gov/Internet/FSE_MEDIA/fseprd746265.jpg',
-  },
-  {
-    name: 'Dead Horse Ranch State Park',
-    image: 'https://www.outdoorproject.com/sites/default/files/styles/hero_image_desktop/public/features/_dsc7088.jpg?itok=1HJLQ1qm',
-  },
-  {
-    name: 'Colossal Cave Mountain Park',
-    image: 'https://colossalcave.com/wp-content/uploads/2016/09/CCMP-Camping500x333.jpg',
-  },
-  {name: 'Arcadia Campground', image: 'https://www.fs.usda.gov/Internet/FSE_MEDIA/fseprd746265.jpg'},
-];
 
 // -------------------
 //     GET ROUTES
@@ -98,12 +52,23 @@ app.get('/', function (req, res) {
 });
 
 app.get('/campgrounds', function (req, res) {
-  res.render('campgrounds', {campgrounds: campgrounds});
+  // get all campgrounds from DB
+  Campground.find({}, (err, allCampgrounds) => {
+    if(err) {
+      console.log(err);
+    } else {
+      res.render('campgrounds', {campgrounds: allCampgrounds});    // first variable,
+      // 'campgrounds', is the same campgrounds variable on the campgrounds page, but now the second
+      // variable, 'allCampgrounds', isn't from an array any more, it is defined above in the
+      // callback function of .find
+    }
+  });
 });
 
 app.get('/campgrounds/new', (req, res) => {
   res.render('new');
 });
+
 
 // -------------------
 //    POST ROUTES
