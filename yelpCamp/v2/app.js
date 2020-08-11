@@ -1,7 +1,12 @@
 // ***** YelpCamp App *****
 
+
+// -------------------
+//     APP SETUP
+// -------------------
+
 // express is a web framework for Node.js (https://www.npmjs.com/package/express)
-// body-parser is Node.js body parsing middleware (https://www.npmjs.com/package/body-parser)
+// body-parser is how we get data out of our forms (https://www.npmjs.com/package/body-parser)
 // axios lets us make requests from the API (https://www.npmjs.com/package/axios)
 // mongoose is to interact with MongoDB (https://mongoosejs.com/)
 let express    = require('express'),
@@ -16,6 +21,7 @@ mongoose.connect('mongodb://localhost:27017/yelp_camp', {
 })
   .then(() => console.log('Connected to DB!'))
   .catch(error => console.log(error.message));
+
 app.set('view engine', 'ejs');
 app.use(bodyParser.urlencoded({extended: true}));
 
@@ -23,6 +29,7 @@ app.use(bodyParser.urlencoded({extended: true}));
 // -------------------
 //    SCHEMA SETUP
 // -------------------
+
 let campgroundSchema = new mongoose.Schema({
   name: String,
   image: String,
@@ -109,6 +116,11 @@ app.post('/campgrounds', (req, res) => {
     }
   });
 });
+
+
+// -------------------
+//      SERVER
+// -------------------
 
 app.listen(3000, () => {
   console.log('The YelpCamp server has started.');

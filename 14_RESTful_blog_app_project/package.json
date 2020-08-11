@@ -1,0 +1,17 @@
+{
+  "name": "14_restful_blog_app_project",
+  "version": "1.0.0",
+  "description": "blog app to practice RESTful routing and try out Semantic UI",
+  "main": "app.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "author": "Kristin Brooks",
+  "license": "ISC",
+  "dependencies": {
+    "body-parser": "^1.19.0",
+    "ejs": "^3.1.3",
+    "express": "^4.17.1",
+    "mongoose": "^5.9.28"
+  }
+}
