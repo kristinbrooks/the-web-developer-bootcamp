@@ -7,7 +7,7 @@
 let express    = require('express'),
     app        = express(),                     // separating by commas and lining up equals is a
     bodyParser = require('body-parser');     // common stylistic choice, no difference functionally
-const axios    = require('axios'),
+// const axios    = require('axios'),
     mongoose   = require('mongoose');
 
 mongoose.connect('mongodb://localhost:27017/yelp_camp', {
@@ -25,21 +25,24 @@ app.use(bodyParser.urlencoded({extended: true}));
 // -------------------
 let campgroundSchema = new mongoose.Schema({
   name: String,
-  image: String
+  image: String,
+  description: String
 });
 
 let Campground = mongoose.model('campground', campgroundSchema);
 
-// Campground.create({
-//     name: 'Arcadia Campground',
-//     image: 'https://www.fs.usda.gov/Internet/FSE_MEDIA/fseprd746265.jpg',
+// Campground.create(
+//   {
+//     name : "Dead Horse Ranch State Park",
+//     image : "https://www.outdoorproject.com/sites/default/files/styles/hero_image_desktop/public/features/_dsc7088.jpg",
+//     description: 'This campground doesn\'t really contain dead horses.'
 //   }, (err, campground) => {
 //     if(err) {
 //       console.log(err);
-//     } else{
-//       console.log('NEWLY CREATED CAMPGROUND:');
+//     } else {
+//       console.log('NEWLY CREATED CAMPGROUND');
 //       console.log(campground);
-//   }
+//     }
 //   });
 
 
@@ -47,11 +50,12 @@ let Campground = mongoose.model('campground', campgroundSchema);
 //     GET ROUTES
 // -------------------
 
-app.get('/', function (req, res) {
+app.get('/', (req, res) => {
   res.render('landing');
 });
 
-app.get('/campgrounds', function (req, res) {
+// INDEX ROUTE - show all campgrounds
+app.get('/campgrounds', (req, res) => {
   // get all campgrounds from DB
   Campground.find({}, (err, allCampgrounds) => {
     if(err) {
@@ -65,8 +69,18 @@ app.get('/campgrounds', function (req, res) {
   });
 });
 
+// NEW ROUTE - show form to create new campground
 app.get('/campgrounds/new', (req, res) => {
   res.render('new');
+});
+
+// SHOW ROUTE - where we can click through and view more info on one specific campground
+// --- putting this after other `/campgrounds/{whatever is here}` routes insures those routes will
+// still work and this one won't become a catch all for anything that's not the index page
+app.get('/campgrounds/:id', (req, res) => {
+  // find the campground with provided ID
+  // render show template with that campground
+  res.render('show');
 });
 
 
@@ -74,12 +88,13 @@ app.get('/campgrounds/new', (req, res) => {
 //    POST ROUTES
 // -------------------
 
+// CREATE ROUTE - add new campground to DB
 app.post('/campgrounds', (req, res) => {
   let name = req.body.name;
   let image = req.body.image;
   let newCampground = {name: name, image: image};
   // Create a new campground and save to DB
-  Campground.create(newCampground, (err, newlyCreated) => {
+  Campground.create(newCampground, (err) => {
     if(err) {
       console.log(err);
     } else {
@@ -88,6 +103,6 @@ app.post('/campgrounds', (req, res) => {
   });
 });
 
-app.listen(3000, function () {
+app.listen(3000, () => {
   console.log('The YelpCamp server has started.');
 });

@@ -1,5 +1,9 @@
 # YelpCamp
 
+--> NOTE: There are different versions so I can look back and see the steps and what was added and
+ changed along the way. Each version also has the notes about features added in that version. The
+  notes are deleted at the start of the next version so the code isn't too cluttered.
+
 ## Lecture 294: Initial Setup
 
 * add Landing Page
@@ -36,3 +40,10 @@ Each Campground has:
 * install and configure mongoose
 * setup campground model
 * use campground model inside our routes
+
+## Lecture 310: Campground Show Page
+
+* review the RESTful routes we've seen so far
+* add description to our campground model
+* show db.collection.drop()
+* add a show route/template
