@@ -34,13 +34,26 @@ let blogSchema = new mongoose.Schema({
   created: {type: Date, default: Date.now}
 });
 
-let BlogPost = mongoose.model('BlogPost', blogSchema);
+let Blog = mongoose.model('Blog', blogSchema);
 
 
 // -------------------
 //   RESTFUL ROUTES
 // -------------------
 
+app.get('/', (req, res) => {
+  res.redirect('/blogs');
+});
+
+app.get('/blogs', (req, res) => {
+  Blog.find({}, (err, blogs) => {
+    if(err) {
+      console.log('ERROR!');
+    } else {
+      res.render('index', {blogs: blogs});
+    }
+  });
+});
 
 // -------------------
 //      SERVER

@@ -7,4 +7,9 @@
 * set up blog app
 * create blog model
 * add index route and template
-* add simple nav bar
+
+## Lecture 315: Basic Layout
+
+* add header and footer partials
+* include Semantic UI
+* add a simple menu (navbar in bootstrap)
