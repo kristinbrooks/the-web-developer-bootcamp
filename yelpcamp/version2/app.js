@@ -61,7 +61,7 @@ app.get('/campgrounds', (req, res) => {
     if(err) {
       console.log(err);
     } else {
-      res.render('campgrounds', {campgrounds: allCampgrounds});    // first variable,
+      res.render('index', {campgrounds: allCampgrounds});    // first variable,
       // 'campgrounds', is the same campgrounds variable on the campgrounds page, but now the second
       // variable, 'allCampgrounds', isn't from an array any more, it is defined above in the
       // callback function of .find
@@ -78,9 +78,15 @@ app.get('/campgrounds/new', (req, res) => {
 // --- putting this after other `/campgrounds/{whatever is here}` routes insures those routes will
 // still work and this one won't become a catch all for anything that's not the index page
 app.get('/campgrounds/:id', (req, res) => {
-  // find the campground with provided ID
-  // render show template with that campground
-  res.render('show');
+  // find the campground with provided ID --- the IDs are assigned by mongo
+  Campground.findById(req.params.id, (err, foundCampground) => {
+    if(err) {
+      console.log(err);
+    } else {
+      // render show template with that campground
+      res.render('show', {campground: foundCampground});
+    }
+  });
 });
 
 
@@ -92,7 +98,8 @@ app.get('/campgrounds/:id', (req, res) => {
 app.post('/campgrounds', (req, res) => {
   let name = req.body.name;
   let image = req.body.image;
-  let newCampground = {name: name, image: image};
+  let desc = req.body.description;
+  let newCampground = {name: name, image: image, description: desc};
   // Create a new campground and save to DB
   Campground.create(newCampground, (err) => {
     if(err) {
