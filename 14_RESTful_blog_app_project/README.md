@@ -14,7 +14,7 @@
 * include Semantic UI
 * add a simple menu (navbar in bootstrap)
 
-## Lecture 317: Putting the C in CRUD
+## Lecture 317: New/Create
 
 * add new route
 * add new template
@@ -27,3 +27,11 @@
 * add show template
 * add links to show page
 * style show template
+
+#Lecture 320: Edit/Update
+
+* add edit route
+* add edit form
+* add update route
+* add update form
+* add method-override
