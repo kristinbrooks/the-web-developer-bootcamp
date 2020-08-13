@@ -41,6 +41,7 @@ let Blog = mongoose.model('Blog', blogSchema);
 //   RESTFUL ROUTES
 // -------------------
 
+// INDEX ROUTE
 app.get('/', (req, res) => {
   res.redirect('/blogs');
 });
@@ -53,6 +54,24 @@ app.get('/blogs', (req, res) => {
       res.render('index', {blogs: blogs});
     }
   });
+});
+
+// NEW ROUTE
+app.get('/blogs/new', (req, res) => {
+  res.render('new');
+});
+
+// CREATE ROUTE
+app.post('/blogs', (req, res) => {
+  // create blog
+  Blog.create(req.body.blog, (err, newBlog) => {
+    if(err) {
+      res.render('new');
+    } else {
+      res.redirect('/blogs');
+    }
+  });
+  // redirect to index
 });
 
 // -------------------
