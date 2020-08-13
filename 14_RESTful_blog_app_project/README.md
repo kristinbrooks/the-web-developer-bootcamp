@@ -10,7 +10,7 @@
 
 ## Lecture 315: Basic Layout
 
-* add header and footer partials
+* add the header and footer partials
 * include Semantic UI
 * add a simple menu (navbar in bootstrap)
 
@@ -28,10 +28,15 @@
 * add links to show page
 * style show template
 
-#Lecture 320: Edit/Update
+## Lecture 320: Edit/Update
 
 * add edit route
 * add edit form
 * add update route
 * add update form
 * add method-override
+
+## Lecture 321: Destroy
+
+* add destroy route
+* add the edit and destroy links

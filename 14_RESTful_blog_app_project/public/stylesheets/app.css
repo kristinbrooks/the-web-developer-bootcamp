@@ -6,3 +6,11 @@ i.icon {
     margin-top: 7.0em;
 
 }
+
+#update {
+    margin: 20px 10px 150px 0;
+}
+
+#delete {
+    display: inline;
+}

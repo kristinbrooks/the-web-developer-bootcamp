@@ -104,13 +104,29 @@ app.get('/blogs/:id/edit', (req, res) => {
 // --- put requests will default to get requests --- to solve this we have to use the
 // method-override package
 app.put('/blogs/:id', (req, res) => {
-  Blog.findByIdAndUpdate(req.params.id, req.body.blog, (err, updatedBlog) => {
+  Blog.findByIdAndUpdate(req.params.id, req.body.blog, (err) => {
     if(err) {
       res.redirect('/blogs');
     } else {
       res.redirect('/blogs/' + req.params.id);
     }
   })
+});
+
+// DESTROY ROUTE
+// this should be a put request, but html forms don't support delete requests --- only get and post
+// --- put requests will default to get requests --- to solve this we have to use the
+// method-override package
+app.delete('/blogs/:id', (req, res) => {
+  // destroy blog
+  Blog.findByIdAndRemove(req.params.id, (err) => {
+    if(err) {
+      res.redirect('/blogs');
+    } else {
+      // redirect to index page
+      res.redirect('/blogs');
+    }
+  });
 });
 
 
