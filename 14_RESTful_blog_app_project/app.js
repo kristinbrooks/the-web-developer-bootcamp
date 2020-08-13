@@ -66,12 +66,24 @@ app.post('/blogs', (req, res) => {
   // create blog
   Blog.create(req.body.blog, (err, newBlog) => {
     if(err) {
+    // if error re-render form
       res.render('new');
     } else {
+    // redirect to index
       res.redirect('/blogs');
     }
   });
-  // redirect to index
+});
+
+// SHOW ROUTE
+app.get('/blogs/:id', (req, res) => {
+  Blog.findById(req.params.id, (err, foundBlog) => {
+    if(err) {
+      res.redirect('/blogs');
+    } else {
+      res.render('show', {blog: foundBlog});
+    }
+  });
 });
 
 // -------------------

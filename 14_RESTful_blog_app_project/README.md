@@ -13,3 +13,17 @@
 * add header and footer partials
 * include Semantic UI
 * add a simple menu (navbar in bootstrap)
+
+## Lecture 317: Putting the C in CRUD
+
+* add new route
+* add new template
+* add create route
+* add create template
+
+## Lecture 319: SHOWtime
+
+* add show route
+* add show template
+* add links to show page
+* style show template
