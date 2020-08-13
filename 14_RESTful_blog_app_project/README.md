@@ -40,3 +40,9 @@
 
 * add destroy route
 * add the edit and destroy links
+
+## Lecture 323: Final Updates
+
+* sanitize blog body
+* style index
+* update REST table

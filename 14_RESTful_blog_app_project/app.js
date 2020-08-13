@@ -2,6 +2,7 @@
 
 let express = require('express'),
   app = express(),
+  expressSanitizer = require('express-sanitizer'),
   bodyParser = require('body-parser'),
   methodOverride = require('method-override');
 const mongoose = require('mongoose');
@@ -22,6 +23,7 @@ mongoose.connect('mongodb://localhost:27017/restful_blog_app', {
 app.set('view engine', 'ejs');
 app.use(express.static('public'));
 app.use(bodyParser.urlencoded({extended: true}));
+app.use(expressSanitizer());  // must be after bodyParser to work
 app.use(methodOverride('_method'));
 
 
@@ -65,6 +67,7 @@ app.get('/blogs/new', (req, res) => {
 
 // CREATE ROUTE
 app.post('/blogs', (req, res) => {
+  req.body.blog.body = req.sanitize(req.body.blog.body);
   // create blog
   Blog.create(req.body.blog, (err) => {
     if (err) {
@@ -104,6 +107,7 @@ app.get('/blogs/:id/edit', (req, res) => {
 // --- put requests will default to get requests --- to solve this we have to use the
 // method-override package
 app.put('/blogs/:id', (req, res) => {
+  req.body.blog.body = req.sanitize(req.body.blog.body);
   Blog.findByIdAndUpdate(req.params.id, req.body.blog, (err) => {
     if(err) {
       res.redirect('/blogs');
