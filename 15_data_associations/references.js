@@ -22,15 +22,40 @@ let userSchema = new mongoose.Schema({
   name: String,
   posts: [
     {
-      type:mongoose.Schema.Types.ObjectID,    // array of object ids belonging to posts
-      ref: 'Post'
-    }
-  ]
+      type: mongoose.Schema.Types.ObjectID,    // array of object ids belonging to posts
+      ref: 'Post',
+    },
+  ],
 });
 let User = mongoose.model('User', userSchema);
 
 // Create a User
-User.create({
-  email: 'bob@gmail.com',
-  name: 'Bob Belcher'
+// User.create({
+//   email: 'bob@gmail.com',
+//   name: 'Bob'
+// })
+
+// Create a Post
+Post.create({
+  title: 'How to cook the best burger Part 3',
+  content: 'jgbkDBGKBGKJwbgkjwBGKJwhgjkRGKJbgjkhGRKJhrgkwR.',
+}, (err, post) => {
+  if (err) {
+    console.log(err);
+  } else {
+    User.findOne({email: 'bob@gmail.com'}, (err, foundUser) => {
+      if (err) {
+        console.log(err);
+      } else {
+        foundUser.posts.push(post);   // 'post' references where we called it 'post' on line 42
+        foundUser.save((err, data) => {
+          if (err) {
+            console.log(err);
+          } else {
+            console.log(data);
+          }
+        });
+      }
+    });
+  }
 });
