@@ -8,25 +8,41 @@ mongoose.connect('mongodb://localhost:27017/blog_demo', {
   .then(() => console.log('Connected to DB!'))
   .catch(error => console.log(error.message));
 
-// USER - email, name
-let userSchema = new mongoose.Schema({
-  email: String,
-  name: String,
-});
-let User = mongoose.model('User', userSchema);
-
 // POST - title, content
+// must be defined before User so that postSchema is defined to be used in the userSchema
 let postSchema = new mongoose.Schema({
   title: String,
   content: String,
 });
 let Post = mongoose.model('Post', postSchema);
 
+// USER - email, name
+let userSchema = new mongoose.Schema({
+  email: String,
+  name: String,
+  posts: [postSchema]   // telling mongoose we want it to be a list of posts
+});
+let User = mongoose.model('User', userSchema);
+
+// a User will have this format:
+// {
+//   email:'asdas',
+//   name: 'asdas',
+//   posts: [
+//     {title: 'asdas', content: 'asdas'},
+//     {title: 'asdas', content: 'asdas'},
+//     {title: 'asdas', content: 'asdas'}
+//   ]
+// }
 
 // Make User
 let newUser = new User({
-  email: 'charlie@brown.edu',
-  name: 'Charlie Brown',
+  email: 'hermione@hogwarts.edu',
+  name: 'Hermione Granger',
+});
+newUser.posts.push({
+  title: 'How to brew Polyjuice Potion',
+  content: 'Just kidding. Go to potions class to learn it!'
 });
 newUser.save((err, user) => {
   if (err) {
@@ -35,19 +51,3 @@ newUser.save((err, user) => {
     console.log(user);
   }
 });
-
-// Make New Post
-let newPost = new Post({
-  title: 'Reflections on Apples',
-  content: 'They are delicious.'
-});
-newPost.save((err, post) => {
-  if (err) {
-    console.log(err);
-  } else {
-    console.log(post);
-  }
-});
-
-// Now we can make a User and a Post, but currently they have nothing to do with one another ---
-// we want the User to own the Post/s --- a one:many relationship
