@@ -36,26 +36,36 @@ let User = mongoose.model('User', userSchema);
 // })
 
 // Create a Post
-Post.create({
-  title: 'How to cook the best burger Part 3',
-  content: 'jgbkDBGKBGKJwbgkjwBGKJwhgjkRGKJbgjkhGRKJhrgkwR.',
-}, (err, post) => {
+// Post.create({
+//   title: 'How to cook the best burger Part 3',
+//   content: 'jgbkDBGKBGKJwbgkjwBGKJwhgjkRGKJbgjkhGRKJhrgkwR.',
+// }, (err, post) => {
+//   if (err) {
+//     console.log(err);
+//   } else {
+//     User.findOne({email: 'bob@gmail.com'}, (err, foundUser) => {
+//       if (err) {
+//         console.log(err);
+//       } else {
+//         foundUser.posts.push(post);   // 'post' references where we called it 'post' on line 42
+//         foundUser.save((err, data) => {
+//           if (err) {
+//             console.log(err);
+//           } else {
+//             console.log(data);
+//           }
+//         });
+//       }
+//     });
+//   }
+// });
+
+// Find User and find all posts for the User
+User.findOne({email: 'bob@gmail.com'}).populate('posts').exec((err, user) => {
   if (err) {
     console.log(err);
   } else {
-    User.findOne({email: 'bob@gmail.com'}, (err, foundUser) => {
-      if (err) {
-        console.log(err);
-      } else {
-        foundUser.posts.push(post);   // 'post' references where we called it 'post' on line 42
-        foundUser.save((err, data) => {
-          if (err) {
-            console.log(err);
-          } else {
-            console.log(data);
-          }
-        });
-      }
-    });
+    console.log(user);
   }
 });
+// finds the user, then populates the posts array with all the data, then exec to start the query
