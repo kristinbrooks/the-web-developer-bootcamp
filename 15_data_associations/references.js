@@ -29,3 +29,8 @@ let userSchema = new mongoose.Schema({
 });
 let User = mongoose.model('User', userSchema);
 
+// Create a User
+User.create({
+  email: 'bob@gmail.com',
+  name: 'Bob Belcher'
+});
