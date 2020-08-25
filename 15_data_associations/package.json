@@ -1,0 +1,16 @@
+{
+  "name": "15_data_associations",
+  "version": "1.0.0",
+  "description": "examples to learn about embedded data",
+  "main": "embed.js",
+  "dependencies": {
+    "mongoose": "^5.10.0"
+  },
+  "devDependencies": {},
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "Kristin Brooks",
+  "license": "ISC"
+}
