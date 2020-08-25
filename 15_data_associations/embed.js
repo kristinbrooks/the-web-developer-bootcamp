@@ -20,7 +20,7 @@ let Post = mongoose.model('Post', postSchema);
 let userSchema = new mongoose.Schema({
   email: String,
   name: String,
-  posts: [postSchema]   // telling mongoose we want it to be a list of posts
+  posts: [postSchema],   // telling mongoose we want it to be a list of posts
 });
 let User = mongoose.model('User', userSchema);
 
@@ -36,18 +36,37 @@ let User = mongoose.model('User', userSchema);
 // }
 
 // Make User
-let newUser = new User({
-  email: 'hermione@hogwarts.edu',
-  name: 'Hermione Granger',
-});
-newUser.posts.push({
-  title: 'How to brew Polyjuice Potion',
-  content: 'Just kidding. Go to potions class to learn it!'
-});
-newUser.save((err, user) => {
+// let newUser = new User({
+//   email: 'hermione@hogwarts.edu',
+//   name: 'Hermione Granger',
+// });
+// newUser.posts.push({
+//   title: 'How to brew Polyjuice Potion',
+//   content: 'Just kidding. Go to potions class to learn it!'
+// });
+// newUser.save((err, user) => {
+//   if (err) {
+//     console.log(err);
+//   } else {
+//     console.log(user);
+//   }
+// });
+
+// Find User
+User.findOne({name: 'Hermione Granger'}, (err, user) => {
   if (err) {
-    console.log(err);
+    // console.log(err);
   } else {
-    console.log(user);
+    user.posts.push({
+      title: 'Three Things I Really Hate',
+      content: 'Voldemort. Voldemort. Voldemort.',
+    });
+    user.save((err, user) => {  // some people would call this callback hell :)
+      if (err) {
+        console.log(err);
+      } else {
+        console.log(user);
+      }
+    });
   }
 });
