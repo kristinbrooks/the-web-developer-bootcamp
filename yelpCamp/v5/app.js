@@ -20,8 +20,11 @@ mongoose.connect('mongodb://localhost:27017/yelp_camp', {
   .catch(error => console.log(error.message));
 
 app.set('view engine', 'ejs');
-
 app.use(bodyParser.urlencoded({extended: true}));
+app.use(express.static(__dirname + '/public'));
+// adding __dirname makes it safer because if something gets messed up with the files __dirname
+// will always be the directory this script lives in --- more conventional way than how we did
+// it before
 
 
 // -------------------
