@@ -25,6 +25,7 @@ let data = [
   },
 ];
 
+// ***** code from lecture video *****
 function seedDB() {
   //Remove all campgrounds
   Campground.remove({}, function (err) {
@@ -32,21 +33,34 @@ function seedDB() {
       console.log(err);
     }
     console.log('removed campgrounds!');
-  });
-  // add a few campgrounds
-  data.forEach((seed) => {
-    Campground.create(seed, (err, data) => {    // currently no way to assure this runs after
-      if (err) {                                // Campground.remove(), so it needs to be moved
-        console.log(err);                       // into the callback function of Callback.remove
-      } else {                                  // to make sure they execute in the right order
-        console.log('added a campground');
-      }
+    // add a few campgrounds
+    data.forEach((seed) => {
+      Campground.create(seed, (err, campground) => {
+        if (err) {
+          console.log(err);
+        } else {
+          console.log('added a campground');
+          // create a comment
+          Comment.create(
+            {
+              text: 'This place is great, but I wish there was internet.',
+              author: 'Homer'
+            }, (err, comment) => {
+              if (err) {
+                console.log(err);
+              } else {
+                campground.comments.push(comment);
+                campground.save();
+                console.log('created new comment');
+              }
+            });
+        }
+      });
     });
   });
 }
 
-
-
+// ***** code from lecture 330 note about breaking changes in MongoDB and Mongoose *****
 // function seedDB() {
 //   //Remove all campgrounds
 //   Campground.remove({}, function (err) {
