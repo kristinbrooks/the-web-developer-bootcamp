@@ -8,6 +8,7 @@ let express = require('express'),
   app = express(),
   bodyParser = require('body-parser'),
   Campground = require('./models/campground'),
+  Comment = require('./models/comment'),
   mongoose = require('mongoose'),
   seedDB = require('./seeds');
 
@@ -50,10 +51,12 @@ app.get('/campgrounds/new', (req, res) => {
 
 // SHOW ROUTE
 app.get('/campgrounds/:id', (req, res) => {
-  Campground.findById(req.params.id, (err, foundCampground) => {
+  // find the campground with provided ID and populate the comments array
+  Campground.findById(req.params.id).populate('comments').exec((err, foundCampground) => {
     if (err) {
       console.log(err);
     } else {
+      console.log(foundCampground); // lets us see the populated array
       res.render('show', {campground: foundCampground});
     }
   });

@@ -28,9 +28,9 @@ let data = [
 // ***** code from lecture video *****
 function seedDB() {
   //Remove all campgrounds
-  Campground.remove({}, function (err) {
-    if (err) {
-      console.log(err);
+  Campground.deleteMany({}, function (err) {    // .remove was deprecated, need to make sure
+    if (err) {                                  // everything keeps working right with this
+      console.log(err);                         // replacement
     }
     console.log('removed campgrounds!');
     // add a few campgrounds
