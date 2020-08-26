@@ -47,3 +47,9 @@ Each Campground has:
 * add description to our campground model
 * show db.collection.drop()
 * add a show route/template
+
+## Lecture 329: Refactor Mongoose Code
+
+* create a models directory
+* use module.exports
+* require everything correctly
