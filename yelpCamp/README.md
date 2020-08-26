@@ -5,6 +5,7 @@
   notes are deleted at the start of the next version so the code isn't too cluttered.
 
 ## Lecture 294: Initial Setup
+--> NOTE: start with v1
 
 * add Landing Page
 * add Campgrounds Page that lists all campgrounds
@@ -36,12 +37,13 @@ Each Campground has:
 * style the new campgound form
 
 ## Lecture 308: Adding Mongoose
+--> NOTE: switches to v2
 
 * install and configure mongoose
 * setup campground model
 * use campground model inside our routes
 
-## Lecture 310: Campground Show Page
+## Lectures 310 & 311: Campground Show Page
 
 * review the RESTful routes we've seen so far
 * add description to our campground model
@@ -49,6 +51,7 @@ Each Campground has:
 * add a show route/template
 
 ## Lecture 329: Refactor Mongoose Code in app.js
+--> NOTE: switches to v3
 
 * create a models directory
 * use module.exports
@@ -58,3 +61,8 @@ Each Campground has:
 
 * add a seeds.js file
 * run the seeds file every time the server starts
+
+## Lecture 333: Adding the Comment Model
+
+* make our errors go away
+* display comments on the campground show page

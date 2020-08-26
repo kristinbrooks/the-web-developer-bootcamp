@@ -24,21 +24,6 @@ app.set('view engine', 'ejs');
 app.use(bodyParser.urlencoded({extended: true}));
 
 
-// Campground.create(
-//   {
-//     name : "Dead Horse Ranch State Park",
-//     image : "https://www.outdoorproject.com/sites/default/files/styles/hero_image_desktop/public/features/_dsc7088.jpg",
-//     description: 'This campground doesn\'t really contain dead horses.'
-//   }, (err, campground) => {
-//     if(err) {
-//       console.log(err);
-//     } else {
-//       console.log('NEWLY CREATED CAMPGROUND');
-//       console.log(campground);
-//     }
-//   });
-
-
 // -------------------
 //     GET ROUTES
 // -------------------
