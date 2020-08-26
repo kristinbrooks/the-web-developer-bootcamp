@@ -66,3 +66,10 @@ Each Campground has:
 
 * make our errors go away
 * display comments on the campground show page
+
+## Lectures 335 & 336: Creating Comments
+--> NOTE: switches to v4
+
+* discuss nested routes
+* add the comment new and create routes
+* add the new comment form

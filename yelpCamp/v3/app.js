@@ -12,8 +12,6 @@ let express = require('express'),
   mongoose = require('mongoose'),
   seedDB = require('./seeds');
 
-seedDB();
-
 mongoose.connect('mongodb://localhost:27017/yelp_camp', {
   useNewUrlParser: true,
   useUnifiedTopology: true,
@@ -22,7 +20,15 @@ mongoose.connect('mongodb://localhost:27017/yelp_camp', {
   .catch(error => console.log(error.message));
 
 app.set('view engine', 'ejs');
+
 app.use(bodyParser.urlencoded({extended: true}));
+
+
+// -------------------
+//    SEED DATABASE
+// -------------------
+
+seedDB();
 
 
 // -------------------
