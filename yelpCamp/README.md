@@ -48,8 +48,13 @@ Each Campground has:
 * show db.collection.drop()
 * add a show route/template
 
-## Lecture 329: Refactor Mongoose Code
+## Lecture 329: Refactor Mongoose Code in app.js
 
 * create a models directory
 * use module.exports
 * require everything correctly
+
+## Lecture 331: Seeding the Database
+
+* add a seeds.js file
+* run the seeds file every time the server starts

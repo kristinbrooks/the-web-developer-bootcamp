@@ -1,4 +1,4 @@
-// Campground Model
+// CAMPGROUND MODEL
 
 let mongoose = require('mongoose');
 
