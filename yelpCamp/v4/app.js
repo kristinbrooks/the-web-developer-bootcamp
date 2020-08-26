@@ -35,6 +35,7 @@ seedDB();
 //     GET ROUTES
 // -------------------
 
+// LANDING PAGE
 app.get('/', (req, res) => {
   res.render('landing');
 });
@@ -45,14 +46,25 @@ app.get('/campgrounds', (req, res) => {
     if (err) {
       console.log(err);
     } else {
-      res.render('index', {campgrounds: allCampgrounds});
+      res.render('campgrounds/index', {campgrounds: allCampgrounds});
     }
   });
 });
 
 // NEW ROUTE
 app.get('/campgrounds/new', (req, res) => {
-  res.render('new');
+  res.render('campgrounds/new');
+});
+
+// NESTED NEW ROUTE --- shows new comments form
+app.get('/campgrounds/:id/comments/new', (req, res) => {
+  Campground.findById(req.params.id, (err, campground) => {
+    if (err) {
+      console.log(err);
+    } else {
+      res.render('comments/new', {campground: campground});
+    }
+  });
 });
 
 // SHOW ROUTE
@@ -61,7 +73,7 @@ app.get('/campgrounds/:id', (req, res) => {
     if (err) {
       console.log(err);
     } else {
-      res.render('show', {campground: foundCampground});
+      res.render('campgrounds/show', {campground: foundCampground});
     }
   });
 });
@@ -86,6 +98,9 @@ app.post('/campgrounds', (req, res) => {
     }
   });
 });
+
+// NESTED CREATE ROUTE
+
 
 
 // -------------------
