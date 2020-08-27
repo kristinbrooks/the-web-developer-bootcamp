@@ -17,7 +17,12 @@
 * add register routes
 * add register form
 
-# Part 4
+## Part 4
 
 * add login routes
 * add login form
+
+## Part 5
+
+* add logout route
+* add isLoggedIn middleware

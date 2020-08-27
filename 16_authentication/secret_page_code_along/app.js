@@ -46,11 +46,14 @@ app.get('/', (req, res) => {
   res.render('home');
 });
 
-app.get('/secret', (req, res) => {
+// middleware (code that runs before our final route callback) checks if logged in --- if yes
+// then goes to secret page --- if no then returns to login page
+app.get('/secret', isLoggedIn, (req, res) => {
   res.render('secret');
 });
 
 // ** AUTH ROUTES **
+
 // show signup form
 app.get('/register', (req, res) => {
   res.render('register');
@@ -73,19 +76,39 @@ app.post('/register', (req, res) => {
 });
 
 // ** LOGIN ROUTES **
+
 // show login form
 app.get('/login', (req, res) => {
   res.render('login');
 });
 
 // login logic
-// passport.authenticate is middleware --- code that runs before our final route callback
+// using passport middleware
 app.post('/login', passport.authenticate('local', {
   successRedirect: '/secret',
   failureRedirect: '/login',
 }), (req, res) => {
 
 });
+
+// ** LOGOUT ROUTE **
+
+app.get('/logout', (req, res) => {
+  req.logout();
+  res.redirect('/');
+});
+
+
+//====================
+// CUSTOM MIDDLEWARE
+//====================
+function isLoggedIn(req, res, next) {   // all middleware has these three parameters
+  if (req.isAuthenticated()) {
+    return next(); // allows it to keep going to the callback function
+  }
+  res.redirect('/login'); // if not logged in, sends back to login page and doesn't run the rest
+  // of the code in the route
+}
 
 
 //====================
