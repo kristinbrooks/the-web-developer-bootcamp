@@ -79,3 +79,9 @@ Each Campground has:
 
 * add a sidebar to the show page
 * display comments nicely
+
+## Lecture 347: Add User Model
+**--> NOTE: switches to v6**
+
+* install all packages needed for auth
+* define user model
