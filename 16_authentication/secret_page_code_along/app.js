@@ -33,6 +33,7 @@ app.use(express.static(__dirname + '/public'));
 app.use(passport.initialize());
 app.use(passport.session());
 
+passport.use(new localStrategy(User.authenticate()));
 // encodes the data, serializes it, and puts it back in the session
 passport.serializeUser(User.serializeUser());
 // reads the session, takes the encoded data, and decodes it
@@ -49,8 +50,7 @@ app.get('/secret', (req, res) => {
   res.render('secret');
 });
 
-// AUTH ROUTES
-
+// ** AUTH ROUTES **
 // show signup form
 app.get('/register', (req, res) => {
   res.render('register');
@@ -72,14 +72,20 @@ app.post('/register', (req, res) => {
   });
 });
 
-// LOGIN ROUTES
-
+// ** LOGIN ROUTES **
 // show login form
 app.get('/login', (req, res) => {
   res.render('login');
 });
 
-// handles logging in
+// login logic
+// passport.authenticate is middleware --- code that runs before our final route callback
+app.post('/login', passport.authenticate('local', {
+  successRedirect: '/secret',
+  failureRedirect: '/login',
+}), (req, res) => {
+
+});
 
 
 //====================
