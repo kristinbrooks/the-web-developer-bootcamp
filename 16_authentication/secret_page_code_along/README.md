@@ -11,3 +11,13 @@
 
 * create user model
 * configure passport
+
+## Part 3
+
+* add register routes
+* add register form
+
+# Part 4
+
+* add login routes
+* add login form
