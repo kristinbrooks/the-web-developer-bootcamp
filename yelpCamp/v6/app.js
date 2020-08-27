@@ -5,12 +5,16 @@
 // -------------------
 
 let express = require('express'),
-  app = express(),
   bodyParser = require('body-parser'),
   Campground = require('./models/campground'),
   Comment = require('./models/comment'),
   mongoose = require('mongoose'),
-  seedDB = require('./seeds');
+  passport = require('passport'),
+  LocalStrategy = require('passport-local'),
+  seedDB = require('./seeds'),
+  User = require('./models/user');
+
+let app = express();
 
 mongoose.connect('mongodb://localhost:27017/yelp_camp', {
   useNewUrlParser: true,
@@ -112,7 +116,7 @@ app.post('/campgrounds/:id/comments', (req, res) => {
         } else {
           campground.comments.push(comment);
           campground.save();
-          res. redirect('/campgrounds/' + campground._id);
+          res.redirect('/campgrounds/' + campground._id);
         }
       });
     }

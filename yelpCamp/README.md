@@ -80,8 +80,14 @@ Each Campground has:
 * add a sidebar to the show page
 * display comments nicely
 
-## Lecture 347: Add User Model
+## Lecture 347: Auth - Add User Model
 **--> NOTE: switches to v6**
 
 * install all packages needed for auth
 * define user model
+
+## Lecture 348: Auth - Register
+
+* configure passport
+* add register routes
+* add register template
