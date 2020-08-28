@@ -5,7 +5,7 @@
 //====================
 let express = require('express'),
   bodyParser = require('body-parser'),
-  localStrategy = require('passport-local'),
+  LocalStrategy = require('passport-local'),
   mongoose = require('mongoose'),
   passport = require('passport'),
   passportLocalMongoose = require('passport-local-mongoose'),
@@ -33,7 +33,7 @@ app.use(express.static(__dirname + '/public'));
 app.use(passport.initialize());
 app.use(passport.session());
 
-passport.use(new localStrategy(User.authenticate()));
+passport.use(new LocalStrategy(User.authenticate()));
 // encodes the data, serializes it, and puts it back in the session
 passport.serializeUser(User.serializeUser());
 // reads the session, takes the encoded data, and decodes it
