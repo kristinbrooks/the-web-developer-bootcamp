@@ -108,5 +108,6 @@ Each Campground has:
 * show/hide auth links correctly
 
 ## Lecture 352: Refactoring the Routes
+**--> NOTE: switches to v7**
 
 * use express router to reorganize all routes
