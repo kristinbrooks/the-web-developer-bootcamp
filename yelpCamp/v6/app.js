@@ -62,6 +62,8 @@ app.get('/', (req, res) => {
   res.render('landing');
 });
 
+// *** CAMPGROUND ROUTES ***
+
 // INDEX ROUTE
 app.get('/campgrounds', (req, res) => {
   Campground.find({}, (err, allCampgrounds) => {
@@ -72,8 +74,6 @@ app.get('/campgrounds', (req, res) => {
     }
   });
 });
-
-// *** CAMPGROUND ROUTES ***
 
 // NEW ROUTE
 app.get('/campgrounds/new', (req, res) => {
