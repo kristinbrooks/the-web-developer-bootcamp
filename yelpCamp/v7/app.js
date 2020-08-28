@@ -47,12 +47,9 @@ app.use(passport.session({}));
 passport.use(new LocalStrategy({}, User.authenticate()));
 passport.serializeUser(User.serializeUser());
 passport.deserializeUser((User.deserializeUser()));
-// passes currentUser info to all all routes, so don't have to add it in individually for each
-// one --- the user info is being passed to the header so it only displays the login, signup, or
-// logout buttons as needed depending on if you are logged in or not
 app.use((req, res, next) => {
-  res.locals.currentUser = req.user;  // user will be empty if not signed in & have user info if
-  next();                             // signed in
+  res.locals.currentUser = req.user;
+  next();
 });
 
 
@@ -65,6 +62,8 @@ app.get('/', (req, res) => {
   res.render('landing');
 });
 
+// *** CAMPGROUND ROUTES ***
+
 // INDEX ROUTE
 app.get('/campgrounds', (req, res) => {
   Campground.find({}, (err, allCampgrounds) => {
@@ -75,8 +74,6 @@ app.get('/campgrounds', (req, res) => {
     }
   });
 });
-
-// *** CAMPGROUND ROUTES ***
 
 // NEW ROUTE
 app.get('/campgrounds/new', (req, res) => {
@@ -145,12 +142,12 @@ app.post('/campgrounds/:id/comments', isLoggedIn, (req, res) => {
 
 // *** AUTH ROUTES ***
 
-// NEW ROUTE - show register form
+// NEW ROUTE
 app.get('/register', (req, res) => {
   res.render('register');
 });
 
-// CREATE ROUTE - handle signup logic
+// CREATE ROUTE
 app.post('/register', (req, res) => {
   let newUser = new User({username: req.body.username});
   User.register(newUser, req.body.password, (err) => {
@@ -166,12 +163,12 @@ app.post('/register', (req, res) => {
 
 // *** LOGIN ROUTES ***
 
-// NEW ROUTE - show login form
+// NEW ROUTE
 app.get('/login', (req, res) => {
   res.render('login');
 });
 
-// CREATE ROUTE - handle login logic
+// CREATE ROUTE
 app.post(
   '/login',
   passport.authenticate(
@@ -184,6 +181,7 @@ app.post(
 );
 
 // *** LOGOUT ROUTE ***
+
 app.get('/logout', (req, res) => {
   req.logout();
   res.redirect('/campgrounds');
@@ -193,6 +191,7 @@ app.get('/logout', (req, res) => {
 // -------------------
 //    MIDDLEWARE
 // -------------------
+
 function isLoggedIn(req, res, next) {
   if (req.isAuthenticated()) {
     return next();
