@@ -115,7 +115,8 @@ Each Campground has:
 ## Lecture 353: User Associations - Comments
 **--> NOTE: switches to v8**
 
-* associate users and comments
+* associate users and co
+mments
 * save author's name to a comment automatically
 
 ## Lecture 354: User Associations - Campgrounds
@@ -123,3 +124,12 @@ Each Campground has:
 
 * prevent an unauthorized user from creating a campground
 * save username and id to newly created campground
+
+## Lecture 356: Campground Update and Edit
+**--> NOTES: switches to v10**
+
+* add method-override
+* add edit route for campgrounds
+* add a link to the edit page
+* add update route
+* fix $set problem
