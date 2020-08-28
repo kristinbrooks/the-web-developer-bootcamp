@@ -91,3 +91,8 @@ Each Campground has:
 * configure passport
 * add register routes
 * add register template
+
+## Lecture 349: Auth - Login
+
+* add login routes
+* add login template

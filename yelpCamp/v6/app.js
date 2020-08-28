@@ -158,6 +158,20 @@ app.post('/register', (req, res) => {
   });
 });
 
+// *** LOGIN ROUTES ***
+
+// NEW ROUTE - show login form
+app.get('/login', (req, res) => {
+  res.render('login');
+});
+
+// CREATE ROUTE - handle login logic
+app.post('/login', passport.authenticate('local', {
+    successRedirect: '/campgrounds',
+    failureRedirect: '/login',
+  }, () => {})
+);
+
 
 // -------------------
 //      SERVER
