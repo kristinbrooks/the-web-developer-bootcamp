@@ -111,3 +111,9 @@ Each Campground has:
 **--> NOTE: switches to v7**
 
 * use express router to reorganize all routes
+
+## Lecture 353: User Associations - Comments
+**--> NOTE: switches to v8**
+
+* associate users and comments
+* save author's name to a comment automatically
