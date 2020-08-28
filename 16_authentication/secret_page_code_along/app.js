@@ -52,7 +52,7 @@ app.get('/secret', isLoggedIn, (req, res) => {
   res.render('secret');
 });
 
-// ** AUTH ROUTES **
+// ** REGISTER ROUTES **
 
 // show signup form
 app.get('/register', (req, res) => {
