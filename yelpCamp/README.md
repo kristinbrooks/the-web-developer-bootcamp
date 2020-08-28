@@ -96,3 +96,17 @@ Each Campground has:
 
 * add login routes
 * add login template
+
+## Lecture 350: Auth - Logout & Navbar
+
+* add logout route
+* prevent user from adding a comment if not signed in
+* add links to navbar
+
+## Lecture 351: Auth - Show/Hide Links
+
+* show/hide auth links correctly
+
+## Lecture 352: Refactoring the Routes
+
+* use express router to reorganize all routes

@@ -47,6 +47,13 @@ app.use(passport.session({}));
 passport.use(new LocalStrategy({}, User.authenticate()));
 passport.serializeUser(User.serializeUser());
 passport.deserializeUser((User.deserializeUser()));
+// passes currentUser info to all all routes, so don't have to add it in individually for each
+// one --- the user info is being passed to the header so it only displays the login, signup, or
+// logout buttons as needed depending on if you are logged in or not
+app.use((req, res, next) => {
+  res.locals.currentUser = req.user;  // user will be empty if not signed in & have user info if
+  next();                             // signed in
+});
 
 
 // -------------------
@@ -64,7 +71,7 @@ app.get('/campgrounds', (req, res) => {
     if (err) {
       console.log(err);
     } else {
-      res.render('campgrounds/index', {campgrounds: allCampgrounds});
+      res.render('campgrounds/index', {campgrounds: allCampgrounds,});
     }
   });
 });
@@ -106,7 +113,7 @@ app.get('/campgrounds/:id', (req, res) => {
 // *** COMMENT ROUTES ***
 
 // NEW ROUTE
-app.get('/campgrounds/:id/comments/new', (req, res) => {
+app.get('/campgrounds/:id/comments/new', isLoggedIn, (req, res) => {
   Campground.findById(req.params.id, (err, campground) => {
     if (err) {
       console.log(err);
@@ -117,7 +124,7 @@ app.get('/campgrounds/:id/comments/new', (req, res) => {
 });
 
 // CREATE ROUTE
-app.post('/campgrounds/:id/comments', (req, res) => {
+app.post('/campgrounds/:id/comments', isLoggedIn, (req, res) => {
   Campground.findById(req.params.id, (err, campground) => {
     if (err) {
       console.log(err);
@@ -175,6 +182,23 @@ app.post(
     },
   )
 );
+
+// *** LOGOUT ROUTE ***
+app.get('/logout', (req, res) => {
+  req.logout();
+  res.redirect('/campgrounds');
+});
+
+
+// -------------------
+//    MIDDLEWARE
+// -------------------
+function isLoggedIn(req, res, next) {
+  if (req.isAuthenticated()) {
+    return next();
+  }
+  res.redirect('/login');
+}
 
 
 // -------------------
