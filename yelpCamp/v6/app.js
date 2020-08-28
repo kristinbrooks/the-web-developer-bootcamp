@@ -15,8 +15,6 @@ let express = require('express'),
   seedDB = require('./seeds'),
   User = require('./models/user');
 
-// let app = express();
-
 mongoose.connect('mongodb://localhost:27017/yelp_camp', {
   useNewUrlParser: true,
   useUnifiedTopology: true,
@@ -167,12 +165,6 @@ app.get('/login', (req, res) => {
 });
 
 // CREATE ROUTE - handle login logic
-// app.post('/login', passport.authenticate('local', {
-//     successRedirect: '/campgrounds',
-//     failureRedirect: '/login',
-//   }, () => {})
-// );
-
 app.post(
   '/login',
   passport.authenticate(
@@ -181,9 +173,7 @@ app.post(
       successRedirect: '/campgrounds',
       failureRedirect: '/login',
     },
-  ),
-  function (req, res) {
-  },
+  )
 );
 
 
