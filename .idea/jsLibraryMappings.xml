@@ -3,5 +3,6 @@
   <component name="JavaScriptLibraryMappings">
     <file url="PROJECT" libraries="{Node.js, bootstrap}" />
     <includedPredefinedLibrary name="Node.js Core" />
+    <excludedPredefinedLibrary name="the-web-developer-bootcamp/10_Node.js/node_modules" />
   </component>
 </project>

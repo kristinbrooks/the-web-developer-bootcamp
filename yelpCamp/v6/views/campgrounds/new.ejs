@@ -1,4 +1,4 @@
-<!--NEW CAMPGROUND PAGE-->
+<!--NEW CAMPGROUND FORM-->
 
 <%- include('../partials/header') %>
 
@@ -10,21 +10,14 @@
         <div style="width:30%; margin: 25px auto; ">
             <form action="/campgrounds" method="post">
                 <div class="form-group">
-<!--                    <label>         *** adding this tag messes up the bootstrap styling, but
-                                                        jetbrains wants it-->
                         <input class="form-control" type="text" placeholder="name" name="name">
-<!--                    </label>-->
                 </div>
                 <div class="form-group">
-<!--                    <label>-->
                         <input class="form-control" type="text" placeholder="image url" name="image">
-<!--                    </label>-->
                 </div>
                 <div class="form-group">
-<!--                    <label>-->
                         <input class="form-control" type="text" placeholder="description"
                                name="description">
-<!--                    </label>-->
                 </div>
                 <div class="form-group">
                     <button class="btn btn-lg btn-default btn-block btn-primary" type="submit">

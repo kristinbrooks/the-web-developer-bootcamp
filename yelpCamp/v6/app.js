@@ -36,7 +36,22 @@ seedDB();
 
 
 // -------------------
-//     GET ROUTES
+//   PASSPORT CONFIG
+// -------------------
+app.use(require('express-session')({
+  secret: 'I miss my sweet Tali Tigershark <3',
+  resave: false,
+  saveUninitialized: false
+}));
+app.use(passport.initialize({}));
+app.use(passport.session({}));
+passport.use('auth',new LocalStrategy({}, User.authenticate));
+passport.serializeUser(User.serializeUser());
+passport.deserializeUser((User.deserializeUser()));
+
+
+// -------------------
+//      ROUTES
 // -------------------
 
 // LANDING PAGE
@@ -55,37 +70,12 @@ app.get('/campgrounds', (req, res) => {
   });
 });
 
+// *** CAMPGROUND ROUTES ***
+
 // NEW ROUTE
 app.get('/campgrounds/new', (req, res) => {
   res.render('campgrounds/new');
 });
-
-// NESTED NEW ROUTE
-app.get('/campgrounds/:id/comments/new', (req, res) => {
-  Campground.findById(req.params.id, (err, campground) => {
-    if (err) {
-      console.log(err);
-    } else {
-      res.render('comments/new', {campground: campground});
-    }
-  });
-});
-
-// SHOW ROUTE
-app.get('/campgrounds/:id', (req, res) => {
-  Campground.findById(req.params.id).populate('comments').exec((err, foundCampground) => {
-    if (err) {
-      console.log(err);
-    } else {
-      res.render('campgrounds/show', {campground: foundCampground});
-    }
-  });
-});
-
-
-// -------------------
-//    POST ROUTES
-// -------------------
 
 // CREATE ROUTE
 app.post('/campgrounds', (req, res) => {
@@ -103,7 +93,31 @@ app.post('/campgrounds', (req, res) => {
   });
 });
 
-// NESTED CREATE ROUTE
+// SHOW ROUTE
+app.get('/campgrounds/:id', (req, res) => {
+  Campground.findById(req.params.id).populate('comments').exec((err, foundCampground) => {
+    if (err) {
+      console.log(err);
+    } else {
+      res.render('campgrounds/show', {campground: foundCampground});
+    }
+  });
+});
+
+// *** COMMENT ROUTES ***
+
+// NEW ROUTE
+app.get('/campgrounds/:id/comments/new', (req, res) => {
+  Campground.findById(req.params.id, (err, campground) => {
+    if (err) {
+      console.log(err);
+    } else {
+      res.render('comments/new', {campground: campground});
+    }
+  });
+});
+
+// CREATE ROUTE
 app.post('/campgrounds/:id/comments', (req, res) => {
   Campground.findById(req.params.id, (err, campground) => {
     if (err) {
@@ -120,6 +134,27 @@ app.post('/campgrounds/:id/comments', (req, res) => {
         }
       });
     }
+  });
+});
+
+// *** AUTH ROUTES ***
+
+// NEW ROUTE - show register form
+app.get('/register', (req, res) => {
+  res.render('register');
+});
+
+// CREATE ROUTE - handle signup logic
+app.post('/register', (req, res) => {
+  let newUser = new User({username: req.body.username});
+  User.register(newUser, req.body.password, (err) => {
+    if (err) {
+      console.log(err);
+      return res.render('register');
+    }
+    passport.authenticate('local', {}, () => {})(req, res, () => {
+      res.redirect('/campgrounds');
+    });
   });
 });
 
