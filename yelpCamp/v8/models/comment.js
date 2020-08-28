@@ -7,10 +7,10 @@ let commentSchema = mongoose.Schema({
   author: {
     id: {   // added so a user can be associated to a comment
       type: mongoose.Schema.Types.ObjectId,
-      ref: 'User'
+      ref: 'User',
     },
-    username: String
-  }
+    username: String,
+  },
 });
 
 module.exports = mongoose.model('Comment', commentSchema);

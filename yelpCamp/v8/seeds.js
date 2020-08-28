@@ -42,7 +42,7 @@ function seedDB() {
           Comment.create(
             {
               text: 'This place is great, but I wish there was internet.',
-              author: 'Homer'
+              author: 'Homer',
             }, (err, comment) => {
               if (err) {
                 console.log(err);

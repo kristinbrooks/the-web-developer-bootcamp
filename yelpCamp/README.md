@@ -117,3 +117,9 @@ Each Campground has:
 
 * associate users and comments
 * save author's name to a comment automatically
+
+## Lecture 354: User Associations - Campgrounds
+**--> NOTES: switches to v9**
+
+* prevent an unauthorized user from creating a campground
+* save username and id to newly created campground
