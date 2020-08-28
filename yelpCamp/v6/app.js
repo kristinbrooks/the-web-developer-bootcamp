@@ -5,6 +5,7 @@
 // -------------------
 
 let express = require('express'),
+  app = express(),
   bodyParser = require('body-parser'),
   Campground = require('./models/campground'),
   Comment = require('./models/comment'),
@@ -14,7 +15,7 @@ let express = require('express'),
   seedDB = require('./seeds'),
   User = require('./models/user');
 
-let app = express();
+// let app = express();
 
 mongoose.connect('mongodb://localhost:27017/yelp_camp', {
   useNewUrlParser: true,
@@ -41,11 +42,11 @@ seedDB();
 app.use(require('express-session')({
   secret: 'I miss my sweet Tali Tigershark <3',
   resave: false,
-  saveUninitialized: false
+  saveUninitialized: false,
 }));
 app.use(passport.initialize({}));
 app.use(passport.session({}));
-passport.use('auth',new LocalStrategy({}, User.authenticate));
+passport.use(new LocalStrategy({}, User.authenticate()));
 passport.serializeUser(User.serializeUser());
 passport.deserializeUser((User.deserializeUser()));
 
@@ -152,7 +153,7 @@ app.post('/register', (req, res) => {
       console.log(err);
       return res.render('register');
     }
-    passport.authenticate('local', {}, () => {})(req, res, () => {
+    passport.authenticate('local')(req, res, () => {
       res.redirect('/campgrounds');
     });
   });
@@ -166,10 +167,23 @@ app.get('/login', (req, res) => {
 });
 
 // CREATE ROUTE - handle login logic
-app.post('/login', passport.authenticate('local', {
-    successRedirect: '/campgrounds',
-    failureRedirect: '/login',
-  }, () => {})
+// app.post('/login', passport.authenticate('local', {
+//     successRedirect: '/campgrounds',
+//     failureRedirect: '/login',
+//   }, () => {})
+// );
+
+app.post(
+  '/login',
+  passport.authenticate(
+    'local',
+    {
+      successRedirect: '/campgrounds',
+      failureRedirect: '/login',
+    },
+  ),
+  function (req, res) {
+  },
 );
 
 
