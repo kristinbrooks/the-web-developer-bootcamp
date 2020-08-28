@@ -1,19 +1,33 @@
 // ***** YelpCamp App *****
 
 // -------------------
-//     APP SETUP
+//  GENERAL REQUIRES
 // -------------------
 
 let express = require('express'),
   app = express(),
   bodyParser = require('body-parser'),
-  Campground = require('./models/campground'),
-  Comment = require('./models/comment'),
+  // Campground = require('./models/campground'), *** Colt left this, but I don't think it's needed
+  // Comment = require('./models/comment'),       *** Colt left this, but I don't think it's needed
   mongoose = require('mongoose'),
   passport = require('passport'),
   LocalStrategy = require('passport-local'),
   seedDB = require('./seeds'),
   User = require('./models/user');
+
+
+// -------------------
+//   ROUTE REQUIRES
+// -------------------
+
+let campgroundRoutes = require('./routes/campgrounds'),
+  commentsRoutes = require('./routes/comments'),
+  indexRoutes = require('./routes/index');
+
+
+// -------------------
+//   GENERAL CONFIG
+// -------------------
 
 mongoose.connect('mongodb://localhost:27017/yelp_camp', {
   useNewUrlParser: true,
@@ -23,13 +37,9 @@ mongoose.connect('mongodb://localhost:27017/yelp_camp', {
   .catch(error => console.log(error.message));
 
 app.set('view engine', 'ejs');
+
 app.use(bodyParser.urlencoded({extended: true}));
 app.use(express.static(__dirname + '/public'));
-
-
-// -------------------
-//    SEED DATABASE
-// -------------------
 
 seedDB();
 
@@ -54,151 +64,13 @@ app.use((req, res, next) => {
 
 
 // -------------------
-//      ROUTES
+//    ROUTES CONFIG
 // -------------------
 
-// LANDING PAGE
-app.get('/', (req, res) => {
-  res.render('landing');
-});
-
-// *** CAMPGROUND ROUTES ***
-
-// INDEX ROUTE
-app.get('/campgrounds', (req, res) => {
-  Campground.find({}, (err, allCampgrounds) => {
-    if (err) {
-      console.log(err);
-    } else {
-      res.render('campgrounds/index', {campgrounds: allCampgrounds,});
-    }
-  });
-});
-
-// NEW ROUTE
-app.get('/campgrounds/new', (req, res) => {
-  res.render('campgrounds/new');
-});
-
-// CREATE ROUTE
-app.post('/campgrounds', (req, res) => {
-  let name = req.body.name;
-  let image = req.body.image;
-  let desc = req.body.description;
-  let newCampground = {name: name, image: image, description: desc};
-
-  Campground.create(newCampground, (err) => {
-    if (err) {
-      console.log(err);
-    } else {
-      res.redirect('/campgrounds');
-    }
-  });
-});
-
-// SHOW ROUTE
-app.get('/campgrounds/:id', (req, res) => {
-  Campground.findById(req.params.id).populate('comments').exec((err, foundCampground) => {
-    if (err) {
-      console.log(err);
-    } else {
-      res.render('campgrounds/show', {campground: foundCampground});
-    }
-  });
-});
-
-// *** COMMENT ROUTES ***
-
-// NEW ROUTE
-app.get('/campgrounds/:id/comments/new', isLoggedIn, (req, res) => {
-  Campground.findById(req.params.id, (err, campground) => {
-    if (err) {
-      console.log(err);
-    } else {
-      res.render('comments/new', {campground: campground});
-    }
-  });
-});
-
-// CREATE ROUTE
-app.post('/campgrounds/:id/comments', isLoggedIn, (req, res) => {
-  Campground.findById(req.params.id, (err, campground) => {
-    if (err) {
-      console.log(err);
-      res.redirect('/campgrounds');
-    } else {
-      Comment.create(req.body.comment, (err, comment) => {
-        if (err) {
-          console.log(err);
-        } else {
-          campground.comments.push(comment);
-          campground.save();
-          res.redirect('/campgrounds/' + campground._id);
-        }
-      });
-    }
-  });
-});
-
-// *** AUTH ROUTES ***
-
-// NEW ROUTE
-app.get('/register', (req, res) => {
-  res.render('register');
-});
-
-// CREATE ROUTE
-app.post('/register', (req, res) => {
-  let newUser = new User({username: req.body.username});
-  User.register(newUser, req.body.password, (err) => {
-    if (err) {
-      console.log(err);
-      return res.render('register');
-    }
-    passport.authenticate('local')(req, res, () => {
-      res.redirect('/campgrounds');
-    });
-  });
-});
-
-// *** LOGIN ROUTES ***
-
-// NEW ROUTE
-app.get('/login', (req, res) => {
-  res.render('login');
-});
-
-// CREATE ROUTE
-app.post(
-  '/login',
-  passport.authenticate(
-    'local',
-    {
-      successRedirect: '/campgrounds',
-      failureRedirect: '/login',
-    },
-  )
-);
-
-// *** LOGOUT ROUTE ***
-
-app.get('/logout', (req, res) => {
-  req.logout();
-  res.redirect('/campgrounds');
-});
-
-
-// -------------------
-//    MIDDLEWARE
-// -------------------
-
-function isLoggedIn(req, res, next) {
-  if (req.isAuthenticated()) {
-    return next();
-  }
-  res.redirect('/login');
-}
-
+app.use(indexRoutes);
+app.use('/campgrounds', campgroundRoutes);  // lets us remove /campgrounds from all our routes
+app.use('/campgrounds/:id/comments', commentsRoutes); // lets us remove /campgrounds/:id/comments
+                                                      // from all our routes
 
 // -------------------
 //      SERVER
