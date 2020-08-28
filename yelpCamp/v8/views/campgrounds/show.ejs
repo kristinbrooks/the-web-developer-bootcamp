@@ -34,7 +34,9 @@
                 <% campground.comments.forEach((comment) => { %>
                     <div class="row">
                         <div class="col-md-12">
-                            <strong><%= comment.author %></strong>
+                            <strong><%= comment.author.username %></strong> <!--added .username
+                                                                            so only prints the name,
+                                                                            not the username and id-->
                             <span class="pull-right">10 days ago</span>
                             <p>
                                 <%= comment.text %>
