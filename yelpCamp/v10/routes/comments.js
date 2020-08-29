@@ -40,7 +40,7 @@ router.post('/', isLoggedIn, (req, res) => {
 });
 
 // EDIT
-router.get('/:comment_id/edit', (req, res) => {
+router.get('/:comment_id/edit', checkCommentOwnership, (req, res) => {
   Comment.findById(req.params.comment_id, (err, foundComment) => {
     if (err) {
       res.redirect('back');
@@ -52,7 +52,7 @@ router.get('/:comment_id/edit', (req, res) => {
 });
 
 // UPDATE
-router.put('/:comment_id', (req, res) => {
+router.put('/:comment_id', checkCommentOwnership, (req, res) => {
   Comment.findByIdAndUpdate(req.params.comment_id, req.body.comment, (err, updatedComment) => {
     if (err) {
       res.redirect('back');
@@ -63,7 +63,7 @@ router.put('/:comment_id', (req, res) => {
 });
 
 // DESTROY
-router.delete('/:comment_id', (req, res) => {
+router.delete('/:comment_id', checkCommentOwnership, (req, res) => {
   Comment.findByIdAndRemove(req.params.comment_id, (err) => {
     if (err) {
       res.redirect('back');
@@ -85,27 +85,27 @@ function isLoggedIn(req, res, next) {
   res.redirect('/login');
 }
 
-// function checkCommentOwnership(req, res, next) {
-//   // is there a user logged in
-//   if (req.isAuthenticated()) {
-//     Comment.findById(req.params.id, (err, foundComment) => {
-//       if (err) {
-//         res.redirect('back');     // takes user back to the previous page they were on
-//       } else {
-//         // does user own comment?
-//         // foundComment.author.id is a mongoose object and req.user._id is a string --- this
-//         // is why we can't just compare them with === or == in the if statement
-//         if (foundComment.author.id.equals(req.user._id)) { // .equals is mongoose method for this
-//           next();
-//         } else {
-//           res.redirect('back');
-//         }
-//       }
-//     });
-//   } else {
-//     // if not, redirect
-//     res.redirect('back');
-//   }
-// }
+function checkCommentOwnership(req, res, next) {
+  // is there a user logged in
+  if (req.isAuthenticated()) {
+    Comment.findById(req.params.comment_id, (err, foundComment) => {
+      if (err) {
+        res.redirect('back');     // takes user back to the previous page they were on
+      } else {
+        // does user own comment?
+        // foundComment.author.id is a mongoose object and req.user._id is a string --- this
+        // is why we can't just compare them with === or == in the if statement
+        if (foundComment.author.id.equals(req.user._id)) { // .equals is mongoose method for this
+          next();
+        } else {
+          res.redirect('back');
+        }
+      }
+    });
+  } else {
+    // if not, redirect
+    res.redirect('back');
+  }
+}
 
 module.exports = router;
