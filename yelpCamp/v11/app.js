@@ -7,6 +7,7 @@
 let express = require('express'),
   app = express(),
   bodyParser = require('body-parser'),
+  flash = require('connect-flash'),
   methodOverride = require('method-override'),
   mongoose = require('mongoose'),
   passport = require('passport'),
@@ -76,6 +77,12 @@ app.use((req, res, next) => {
 app.use(indexRoutes);
 app.use('/campgrounds', campgroundRoutes);
 app.use('/campgrounds/:id/comments', commentsRoutes);
+
+
+// -------------------
+//    FLASH CONFIG
+// -------------------
+
 
 
 // -------------------
