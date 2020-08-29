@@ -2,7 +2,10 @@
 
 let express = require('express'),
   router = express.Router(),
-  Campground = require('../models/campground');
+  Campground = require('../models/campground'),
+  middleware = require('../middleware');
+// index.js is a special filename --- if require directory but don't specify a file it will
+// automatically require index.js
 
 // INDEX
 router.get('/', (req, res) => {
@@ -16,12 +19,12 @@ router.get('/', (req, res) => {
 });
 
 // NEW
-router.get('/new', isLoggedIn, (req, res) => {
+router.get('/new', middleware.isLoggedIn, (req, res) => {
   res.render('campgrounds/new');
 });
 
 // CREATE
-router.post('/', isLoggedIn, (req, res) => {
+router.post('/', middleware.isLoggedIn, (req, res) => {
   let name = req.body.name;
   let image = req.body.image;
   let desc = req.body.description;
@@ -52,7 +55,7 @@ router.get('/:id', (req, res) => {
 });
 
 // EDIT
-router.get('/:id/edit', checkCampgroundOwnership, (req, res) => {
+router.get('/:id/edit', middleware.checkCampgroundOwnership, (req, res) => {
   // only gets here if checkCampgroundOwnership was true and went to next()
   Campground.findById(req.params.id, (err, foundCampground) => {
     res.render('campgrounds/edit', {campground: foundCampground});
@@ -61,7 +64,7 @@ router.get('/:id/edit', checkCampgroundOwnership, (req, res) => {
 
 
 // UPDATE
-router.put('/:id', checkCampgroundOwnership, (req, res) => {
+router.put('/:id', middleware.checkCampgroundOwnership, (req, res) => {
   // find and update the correct campground
   Campground.findByIdAndUpdate(req.params.id, req.body.campground, (err, updatedCampground) => {
     if (err) {
@@ -87,7 +90,7 @@ router.put('/:id', checkCampgroundOwnership, (req, res) => {
 
 // *** this route was provided in Lecture 358 by Ian to go with the pre-hook in the campground
 // model so that associated comments will be removed from the database when campgrounds are deleted
-router.delete('/:id', checkCampgroundOwnership, async (req, res) => {
+router.delete('/:id', middleware.checkCampgroundOwnership, async (req, res) => {
   try {
     let foundCampground = await Campground.findById(req.params.id);
     await foundCampground.remove();
@@ -97,40 +100,5 @@ router.delete('/:id', checkCampgroundOwnership, async (req, res) => {
     res.redirect('/campgrounds');
   }
 });
-
-
-// -------------------
-//    MIDDLEWARE
-// -------------------
-
-function isLoggedIn(req, res, next) {
-  if (req.isAuthenticated()) {
-    return next();
-  }
-  res.redirect('/login');
-}
-
-function checkCampgroundOwnership(req, res, next) {
-  // is there a user logged in
-  if (req.isAuthenticated()) {
-    Campground.findById(req.params.id, (err, foundCampground) => {
-      if (err) {
-        res.redirect('back');     // takes user back to the previous page they were on
-      } else {
-        // does user own campground?
-        // foundCampground.author.id is a mongoose object and req.user._id is a string --- this
-        // is why we can't just compare them with === or == in the if statement
-        if (foundCampground.author.id.equals(req.user._id)) { // .equals is mongoose method for this
-          next();
-        } else {
-          res.redirect('back');
-        }
-      }
-    });
-  } else {
-    // if not, redirect
-    res.redirect('back');
-  }
-}
 
 module.exports = router;

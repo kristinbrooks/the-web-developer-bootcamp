@@ -166,4 +166,7 @@ mments
 * user can only edit his/her comments
 * user can only delete his/her comments
 * hide/show edit and delete buttons
+
+## Lecture 365: Refactoring Middleware
+
 * refactor middleware
