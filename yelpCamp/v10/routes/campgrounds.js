@@ -76,14 +76,28 @@ router.put('/:id', (req, res) => {
 });
 
 // DESTROY
-router.delete('/:id', (req, res) => {
-  Campground.findByIdAndRemove(req.params.id, (err) => {
-    if (err) {
-      res.redirect('/campgrounds');
-    } else {
-      res.redirect('/campgrounds');
-    }
-  })
+// *** this route was the one done by Colt in the lecture
+// router.delete('/:id', (req, res) => {
+//   Campground.findByIdAndRemove(req.params.id, (err) => {
+//     if (err) {
+//       res.redirect('/campgrounds');
+//     } else {
+//       res.redirect('/campgrounds');
+//     }
+//   })
+// });
+
+// *** this route was provided in Lecture 358 by Ian to go with the pre hook in the campground
+// model so that associated comments will be removed from the database when campgrounds are deleted
+router.delete('/:id', async(req, res) => {
+  try {
+    let foundCampground = await Campground.findById(req.params.id);
+    await foundCampground.remove();
+    res.redirect('/campgrounds');
+  } catch {
+    console.log(error.message);
+    res.redirect('/campgrounds');
+  }
 });
 
 
