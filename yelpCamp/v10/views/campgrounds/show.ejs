@@ -24,15 +24,20 @@
                     <p>
                         <em>Submitted by: <%= campground.author.username %></em>
                     </p>
-                    <a class="btn btn-xs btn-warning"
-                       href="/campgrounds/<%= campground._id %>/edit">
-                        Edit
-                    </a>
-                    <form id="delete-form"
-                          action="/campgrounds/<%= campground._id %>?_method=DELETE"
-                          method="post">
-                        <button class="btn btn-xs btn-danger">DELETE</button>
-                    </form>
+                    <!--setup currentUser in app.use in passport setup in app.js-->
+                    <!--must check there is a currentUser logged in --- if don't check and
+                    there isn't, it will throw an error-->
+                    <% if (currentUser && campground.author.id.equals(currentUser._id)) { %>
+                        <a class="btn btn-xs btn-warning"
+                           href="/campgrounds/<%= campground._id %>/edit">
+                            Edit
+                        </a>
+                        <form id="delete-form"
+                              action="/campgrounds/<%= campground._id %>?_method=DELETE"
+                              method="post">
+                            <button class="btn btn-xs btn-danger">DELETE</button>
+                        </form>
+                    <% } %>
                 </div>
             </div>
             <div class="well">
