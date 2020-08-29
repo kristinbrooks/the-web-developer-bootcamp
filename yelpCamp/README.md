@@ -170,3 +170,8 @@ mments
 ## Lecture 365: Refactoring Middleware
 
 * refactor middleware
+
+## Lecture 366: Installing Flash Messages
+
+* install and configure connect-flash
+* add bootstrap alerts to header
