@@ -32,7 +32,7 @@
                            href="/campgrounds/<%= campground._id %>/edit">
                             Edit
                         </a>
-                        <form id="delete-form"
+                        <form class="delete-form"
                               action="/campgrounds/<%= campground._id %>?_method=DELETE"
                               method="post">
                             <button class="btn btn-xs btn-danger">DELETE</button>
@@ -60,6 +60,11 @@
                                href="/campgrounds/<%= campground._id %>/comments/<%= comment._id %>/edit">
                                 Edit
                             </a>
+                            <form class="delete-form"
+                                  action="/campgrounds/<%= campground._id %>/comments/<%= comment._id %>?_method=DELETE"
+                                  method="post">
+                                <input type="submit" class="btn btn-xs btn-danger" value="DELETE">
+                            </form>
                         </div>
                     </div>
                 <% }); %>

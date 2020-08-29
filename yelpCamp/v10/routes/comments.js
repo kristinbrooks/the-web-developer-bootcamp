@@ -46,7 +46,7 @@ router.get('/:comment_id/edit', (req, res) => {
       res.redirect('back');
     } else {
       res.render('comments/edit', {campground_id: req.params.id, comment: foundComment});
-      // req.res.id refers to the campground id because of how we set it up on line 78 in app.js
+      // req.params.id refers to the campground id because of how we set it up on line 78 in app.js
     }
   });
 });
@@ -54,6 +54,17 @@ router.get('/:comment_id/edit', (req, res) => {
 // UPDATE
 router.put('/:comment_id', (req, res) => {
   Comment.findByIdAndUpdate(req.params.comment_id, req.body.comment, (err, updatedComment) => {
+    if (err) {
+      res.redirect('back');
+    } else {
+      res.redirect('/campgrounds/' + req.params.id);
+    }
+  });
+});
+
+// DESTROY
+router.delete('/:comment_id', (req, res) => {
+  Comment.findByIdAndRemove(req.params.comment_id, (err) => {
     if (err) {
       res.redirect('back');
     } else {
