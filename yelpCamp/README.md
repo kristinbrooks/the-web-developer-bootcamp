@@ -132,4 +132,8 @@ mments
 * add edit route for campgrounds
 * add a link to the edit page
 * add update route
-* fix $set problem
+
+## Lecture 357: Deleting Campgrounds
+
+* add delete route
+* add delete button
