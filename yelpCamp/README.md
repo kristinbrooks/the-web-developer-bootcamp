@@ -144,8 +144,26 @@ mments
 * add pre-hook to campground model
 * rewrite destroy route
 
-## Lecture 359: Campground Authorization
+## Lecture 359 & 360: Campground Authorization
 
 * user can only edit his/her campgrounds
 * user can only delete his/her campgrounds
 * hide/show edit and delete buttons
+
+## Lecture 361: Editing/Updating Comments
+
+* add edit route for comments
+* add edit button
+* add update route
+
+## Lecture 363: Deleting Comments
+
+* add destroy route
+* add delete button
+
+## Lecture 364: Comment Authorization
+
+* user can only edit his/her comments
+* user can only delete his/her comments
+* hide/show edit and delete buttons
+* refactor middleware
