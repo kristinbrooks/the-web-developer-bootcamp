@@ -44,6 +44,7 @@ middlewareObj.isLoggedIn = (req, res, next) => {
   if (req.isAuthenticated()) {
     return next();
   }
+  req.flash('error', 'Please Login');  // won't show up until the next thing that is shown
   res.redirect('/login');
 };
 

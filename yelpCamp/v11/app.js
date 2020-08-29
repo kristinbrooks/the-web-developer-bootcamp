@@ -40,6 +40,7 @@ app.set('view engine', 'ejs');
 
 app.use(bodyParser.urlencoded({extended: true}));
 app.use(express.static(__dirname + '/public'));
+app.use(flash());
 app.use(methodOverride('_method'));
 
 
@@ -77,12 +78,6 @@ app.use((req, res, next) => {
 app.use(indexRoutes);
 app.use('/campgrounds', campgroundRoutes);
 app.use('/campgrounds/:id/comments', commentsRoutes);
-
-
-// -------------------
-//    FLASH CONFIG
-// -------------------
-
 
 
 // -------------------

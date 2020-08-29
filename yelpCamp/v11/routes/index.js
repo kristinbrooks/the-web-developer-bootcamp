@@ -31,7 +31,7 @@ router.post('/register', (req, res) => {
 
 // NEW LOGIN
 router.get('/login', (req, res) => {
-  res.render('login');
+  res.render('login', {message: req.flash('error')});
 });
 
 // CREATE LOGIN
