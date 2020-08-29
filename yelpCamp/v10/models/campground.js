@@ -22,7 +22,7 @@ let campgroundSchema = new mongoose.Schema({
   ]
 });
 
-campgroundSchema.pre('remove', async function() {     // this is called a pre hook. it is being
+campgroundSchema.pre('remove', async function() {     // this is called a pre-hook. it is being
   await Comment.remove({                              // added so the comments associated with
     _id: {                                            // a deleted campground will be removed from
       $in: this.comments                              // the database

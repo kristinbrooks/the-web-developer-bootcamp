@@ -52,15 +52,13 @@ router.get('/:id', (req, res) => {
 });
 
 // EDIT
-router.get('/:id/edit', (req, res) => {
+router.get('/:id/edit', checkCampgroundOwnership, (req, res) => {
+  // only gets here if checkCampgroundOwnership was true and went to next()
   Campground.findById(req.params.id, (err, foundCampground) => {
-    if (err) {
-      res.redirect('/campgrounds');
-    } else {
-      res.render('campgrounds/edit', {campground: foundCampground});
-    }
+    res.render('campgrounds/edit', {campground: foundCampground});
   });
 });
+
 
 // UPDATE
 router.put('/:id', (req, res) => {
@@ -87,9 +85,9 @@ router.put('/:id', (req, res) => {
 //   })
 // });
 
-// *** this route was provided in Lecture 358 by Ian to go with the pre hook in the campground
+// *** this route was provided in Lecture 358 by Ian to go with the pre-hook in the campground
 // model so that associated comments will be removed from the database when campgrounds are deleted
-router.delete('/:id', async(req, res) => {
+router.delete('/:id', async (req, res) => {
   try {
     let foundCampground = await Campground.findById(req.params.id);
     await foundCampground.remove();
@@ -110,6 +108,29 @@ function isLoggedIn(req, res, next) {
     return next();
   }
   res.redirect('/login');
+}
+
+function checkCampgroundOwnership(req, res, next) {
+  // is there a user logged in
+  if (req.isAuthenticated()) {
+    Campground.findById(req.params.id, (err, foundCampground) => {
+      if (err) {
+        res.redirect('back');     // takes user back to the previous page they were on
+      } else {
+        // does user own campground?
+        // foundCampground.author.id is a mongoose object and req.user._id is a string --- this
+        // is why we can't just compare them with === in the if statement
+        if (foundCampground.author.id.equals(req.user._id)) { // .equals is mongoose method for this
+          next();
+        } else {
+          res.redirect('back');
+        }
+      }
+    });
+  } else {
+    // if not, redirect
+    res.redirect('back');
+  }
 }
 
 module.exports = router;

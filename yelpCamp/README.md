@@ -137,3 +137,15 @@ mments
 
 * add delete route
 * add delete button
+
+## Lecture 358(note by Ian): Removing Associated Comments
+(instructions are in the comments on the lecture)
+
+* add pre-hook to campground model
+* rewrite destroy route
+
+## Lecture 359: Campground Authorization
+
+* user can only edit his/her campgrounds
+* user can only delete his/her campgrounds
+* hide/show edit and delete buttons
