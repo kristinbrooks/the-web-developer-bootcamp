@@ -27,7 +27,7 @@ router.post('/', isLoggedIn, (req, res) => {
   let desc = req.body.description;
   let author = {
     id: req.user._id,
-    username: req.user.username
+    username: req.user.username,
   };
   let newCampground = {name: name, image: image, description: desc, author: author};
 
@@ -49,6 +49,30 @@ router.get('/:id', (req, res) => {
       res.render('campgrounds/show', {campground: foundCampground});
     }
   });
+});
+
+// EDIT
+router.get('/:id/edit', (req, res) => {
+  Campground.findById(req.params.id, (err, foundCampground) => {
+    if (err) {
+      res.redirect('/campgrounds');
+    } else {
+      res.render('campgrounds/edit', {campground: foundCampground});
+    }
+  });
+});
+
+// UPDATE
+router.put('/:id', (req, res) => {
+  // find and update the correct campground
+  Campground.findByIdAndUpdate(req.params.id, req.body.campground, (err, updatedCampground) => {
+    if (err) {
+      res.redirect('/campgrounds');
+    } else {
+      res.redirect('/campgrounds/' + updatedCampground._id);
+    }
+  });
+  // redirect to the campground's show page
 });
 
 
