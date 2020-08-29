@@ -61,7 +61,7 @@ router.get('/:id/edit', checkCampgroundOwnership, (req, res) => {
 
 
 // UPDATE
-router.put('/:id', (req, res) => {
+router.put('/:id', checkCampgroundOwnership, (req, res) => {
   // find and update the correct campground
   Campground.findByIdAndUpdate(req.params.id, req.body.campground, (err, updatedCampground) => {
     if (err) {
@@ -87,7 +87,7 @@ router.put('/:id', (req, res) => {
 
 // *** this route was provided in Lecture 358 by Ian to go with the pre-hook in the campground
 // model so that associated comments will be removed from the database when campgrounds are deleted
-router.delete('/:id', async (req, res) => {
+router.delete('/:id', checkCampgroundOwnership, async (req, res) => {
   try {
     let foundCampground = await Campground.findById(req.params.id);
     await foundCampground.remove();
@@ -119,7 +119,7 @@ function checkCampgroundOwnership(req, res, next) {
       } else {
         // does user own campground?
         // foundCampground.author.id is a mongoose object and req.user._id is a string --- this
-        // is why we can't just compare them with === in the if statement
+        // is why we can't just compare them with === or == in the if statement
         if (foundCampground.author.id.equals(req.user._id)) { // .equals is mongoose method for this
           next();
         } else {
