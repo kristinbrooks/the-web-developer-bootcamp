@@ -172,6 +172,7 @@ mments
 * refactor middleware
 
 ## Lecture 366: Installing Flash Messages
+**-->NOTE: switches to v11**
 
 * install and configure connect-flash
 * add bootstrap alerts to header
@@ -179,3 +180,12 @@ mments
 ## Lecture 368: Adding Bootstrap to Flash Messages
 
 * move flash code to header
+
+## Lecture 369: Error Handling
+
+* add helpful flash error messages
+
+## Lecture #371 & 372: Landing Page Refactor
+**-->NOTE: switches to v12**
+
+* adding the background slider 
