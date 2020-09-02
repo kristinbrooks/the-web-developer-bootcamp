@@ -37,8 +37,6 @@ router.post('/', middleware.isLoggedIn, (req, res) => {
           comment.save();
           campground.comments.push(comment);
           campground.save();
-          // TODO
-          // req.flash('info', 'Successfully added a comment!');
           req.flash('success', 'Successfully added a comment!');
           res.redirect('/campgrounds/' + campground._id);
         }
@@ -81,8 +79,6 @@ router.delete('/:comment_id', middleware.checkCommentOwnership, (req, res) => {
       console.log(err);
       res.redirect('back');
     } else {
-      // TODO
-      // req.flash('warning', 'Comment deleted')
       req.flash('error', 'Comment deleted')
       res.redirect('/campgrounds/' + req.params.id);
     }

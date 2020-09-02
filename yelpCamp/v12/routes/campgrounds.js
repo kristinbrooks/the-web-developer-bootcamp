@@ -38,8 +38,6 @@ router.post('/', middleware.isLoggedIn, (req, res) => {
       console.log(err);
       req.flash('error', 'Something went wrong');
     } else {
-      // TODO
-      // req.flash('info', 'Successfully added a new campground!');
       req.flash('success', 'Successfully added a new campground!');
       res.redirect('/campgrounds');
     }
@@ -86,8 +84,6 @@ router.delete('/:id', middleware.checkCampgroundOwnership, async (req, res) => {
     let foundCampground = await Campground.findById(req.params.id);
     await foundCampground.remove();
     req.flash('error', 'Campground deleted');
-    // TODO
-    // req.flash('warning', 'Campground deleted');
     res.redirect('/campgrounds');
   } catch {
     console.log(error.message);
