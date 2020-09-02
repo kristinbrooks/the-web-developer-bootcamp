@@ -185,7 +185,13 @@ mments
 
 * add helpful flash error messages
 
-## Lecture #371 & 372: Landing Page Refactor
+## Lecture 371 & 372: Landing Page Refactor
 **-->NOTE: switches to v12**
 
 * adding the background slider 
+
+## Lecture 373: Dynamic Price Feature
+
+* add price to campground model as a String datatype
+* add price to the campground new and edit forms
+* add price to the show page
