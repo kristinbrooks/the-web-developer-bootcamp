@@ -31,7 +31,7 @@ router.post('/register', (req, res) => {
 
 // NEW LOGIN
 router.get('/login', (req, res) => {
-  res.render('login', {message: req.flash('error')});
+  res.render('login');
 });
 
 // CREATE LOGIN
@@ -49,6 +49,7 @@ router.post(
 // LOGOUT
 router.get('/logout', (req, res) => {
   req.logout();
+  req.flash('success', 'You have logged out.');
   res.redirect('/campgrounds');
 });
 

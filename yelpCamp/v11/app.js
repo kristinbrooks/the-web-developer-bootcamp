@@ -67,6 +67,8 @@ passport.serializeUser(User.serializeUser());
 passport.deserializeUser((User.deserializeUser()));
 app.use((req, res, next) => {
   res.locals.currentUser = req.user;
+  res.locals.error = req.flash('error');  // passes it to all templates
+  res.locals.success = req.flash('success');  // passes it to all templates
   next();
 });
 

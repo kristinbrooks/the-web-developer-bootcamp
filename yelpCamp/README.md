@@ -175,3 +175,7 @@ mments
 
 * install and configure connect-flash
 * add bootstrap alerts to header
+
+## Lecture 368: Adding Bootstrap to Flash Messages
+
+* move flash code to header
