@@ -69,9 +69,6 @@ app.use((req, res, next) => {
   res.locals.currentUser = req.user;
   res.locals.error = req.flash('error');  // passes it to all templates
   res.locals.success = req.flash('success');  // passes it to all templates
-  // TODO
-  // res.locals.success = req.flash('info');  // passes it to all templates
-  // res.locals.success = req.flash('warning');  // passes it to all templates
   next();
 });
 
