@@ -35,13 +35,14 @@
 <div class="container">
     <% if (error && error.length > 0) { %>
         <!--need the && becasue error isn't undefined, so it is truthy-->
-    <div class="alert alert-danger" role="alert">
-        <%= error %>
-    </div>
+        <div class="alert alert-danger" role="alert">
+            <%= error %>
+        </div>
     <% } %>
     <% if (success && success.length > 0) { %>
-    <div class="alert alert-success" role="alert">
-        <%= success %>
-    </div>
+        <div class="alert alert-success" role="alert">
+            <%= success %>
+        </div>
     <% } %>
+    <!--TODO: Won't work with info and warning alerts added-->
 </div>

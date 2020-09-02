@@ -12,6 +12,7 @@ router.get('/', (req, res) => {
   Campground.find({}, (err, allCampgrounds) => {
     if (err) {
       console.log(err);
+      req.flash('error', 'Something went wrong');
     } else {
       res.render('campgrounds/index', {campgrounds: allCampgrounds});
     }
@@ -37,7 +38,10 @@ router.post('/', middleware.isLoggedIn, (req, res) => {
   Campground.create(newCampground, (err) => {
     if (err) {
       console.log(err);
+      req.flash('error', 'Something went wrong');
     } else {
+      // req.flash('info', 'Successfully added a new campground!');
+      req.flash('success', 'Successfully added a new campground!');
       res.redirect('/campgrounds');
     }
   });
@@ -48,6 +52,7 @@ router.get('/:id', (req, res) => {
   Campground.findById(req.params.id).populate('comments').exec((err, foundCampground) => {
     if (err) {
       console.log(err);
+      req.flash('error', 'Something went wrong');
     } else {
       res.render('campgrounds/show', {campground: foundCampground});
     }
@@ -68,25 +73,15 @@ router.put('/:id', middleware.checkCampgroundOwnership, (req, res) => {
   // find and update the correct campground
   Campground.findByIdAndUpdate(req.params.id, req.body.campground, (err, updatedCampground) => {
     if (err) {
+      console.log(err);
+      req.flash('error', 'Something went wrong');
       res.redirect('/campgrounds');
     } else {
       res.redirect('/campgrounds/' + updatedCampground._id);
     }
   });
-  // redirect to the campground's show page
 });
 
-// DESTROY
-// *** this route was the one done by Colt in the lecture
-// router.delete('/:id', (req, res) => {
-//   Campground.findByIdAndRemove(req.params.id, (err) => {
-//     if (err) {
-//       res.redirect('/campgrounds');
-//     } else {
-//       res.redirect('/campgrounds');
-//     }
-//   })
-// });
 
 // *** this route was provided in Lecture 358 by Ian to go with the pre-hook in the campground
 // model so that associated comments will be removed from the database when campgrounds are deleted
@@ -94,9 +89,12 @@ router.delete('/:id', middleware.checkCampgroundOwnership, async (req, res) => {
   try {
     let foundCampground = await Campground.findById(req.params.id);
     await foundCampground.remove();
+    req.flash('error', 'Campground deleted');
+    // req.flash('warning', 'Campground deleted');
     res.redirect('/campgrounds');
   } catch {
     console.log(error.message);
+    req.flash('error', 'Something went wrong');
     res.redirect('/campgrounds');
   }
 });
