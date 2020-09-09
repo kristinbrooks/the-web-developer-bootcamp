@@ -195,3 +195,7 @@ mments
 * add price to campground model as a String datatype
 * add price to the campground new and edit forms
 * add price to the show page
+
+## Lecture 384: Deploying YelpCamp - Basics
+
+* https://enigmatic-river-48152.herokuapp.com/ | https://git.heroku.com/enigmatic-river-48152.git
