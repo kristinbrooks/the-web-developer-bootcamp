@@ -17,9 +17,10 @@
   },
   "devDependencies": {},
   "scripts": {
+    "start": "node app.js",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
-  "keywords": [],
+  "keywords": ["YelpCamp"],
   "author": "Kristin Brooks",
   "license": "ISC"
 }
