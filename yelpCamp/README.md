@@ -198,4 +198,4 @@ mments
 
 ## Lecture 384: Deploying YelpCamp - Basics
 
-* https://enigmatic-river-48152.herokuapp.com/ | https://git.heroku.com/enigmatic-river-48152.git
+* https://cryptic-meadow-28195.herokuapp.com/ | https://git.heroku.com/cryptic-meadow-28195.git
