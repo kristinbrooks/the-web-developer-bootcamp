@@ -197,5 +197,15 @@ mments
 * add price to the show page
 
 ## Lecture 384: Deploying YelpCamp - Basics
+**-->NOTE: switches to v12deployed**
 
 * https://cryptic-meadow-28195.herokuapp.com/ | https://git.heroku.com/cryptic-meadow-28195.git
+
+## Environment Variables
+
+* create environment variable
+    * allows testing of new features, etc without messing up the production site
+* set local env via command line
+* set production env on Heroku
+    * in Settings-->Config Vars
+    
