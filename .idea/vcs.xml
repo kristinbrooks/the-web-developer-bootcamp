@@ -2,5 +2,7 @@
 <project version="4">
   <component name="VcsDirectoryMappings">
     <mapping directory="$PROJECT_DIR$" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/17_deployment/heroku-deployment-demo-kristin" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/yelpCamp/v12deployed" vcs="Git" />
   </component>
 </project>
